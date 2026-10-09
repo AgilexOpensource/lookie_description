@@ -1,0 +1,1127 @@
+<?xml version="1.0"?>
+
+<robot name="ROBO">
+
+    <!-- ===== Chassis ===== -->
+    <!-- Wheel bottoms: ~0.198 m below chassis_base_link; initial z for ground at z=0: ~0.198 m. -->
+    <link name="chassis_base_link">
+        <inertial>
+            <origin xyz="-0.0800321584933348 -5.67818460071695e-05 -0.0623304049673215" rpy="0 0 0" />
+            <mass value="68.01" />
+            <inertia ixx="2.88791123269121" ixy="0.000794506625541299" ixz="0.0123562515063485" iyy="1.08394400587765" iyz="-5.63899988640391e-05" izz="3.53711672373859" />
+        </inertial>
+        <visual name="">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/chassis/omni/base_link.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/chassis/omni/base_link.stl" />
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="left_wheel_link1">
+        <inertial>
+            <origin xyz="0.0 0.0 0.014717" rpy="0.0 0.0 0.0" />
+            <mass value="0.670595" />
+            <inertia ixx="0.001918292880" ixy="0.0" ixz="0.0" iyy="0.001918292880" iyz="0.0" izz="0.003557171178" />
+        </inertial>
+        <visual name="">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/chassis/omni/wheel_link.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/chassis/omni/wheel_link.stl" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="left_wheel_joint1" type="continuous">
+        <origin xyz="0.14647 0.25368 -0.095" rpy="-1.5707963267948966 0 -0.52" />
+        <parent link="chassis_base_link" />
+        <child link="left_wheel_link1" />
+        <axis xyz="0.0 0.0 1" />
+        <limit lower="-3.14159" upper="3.14159" effort="100.0" velocity="10.0" />
+    </joint>
+
+    <link name="right_wheel_link1">
+        <inertial>
+            <origin xyz="0.0 0.0 0.014717" rpy="0.0 0.0 0.0" />
+            <mass value="0.670595" />
+            <inertia ixx="0.001918292880" ixy="0.0" ixz="0.0" iyy="0.001918292880" iyz="0.0" izz="0.003557171178" />
+        </inertial>
+        <visual name="">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/chassis/omni/wheel_link.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/chassis/omni/wheel_link.stl" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="right_wheel_joint1" type="continuous">
+        <origin xyz="0.14647 -0.25368 -0.095" rpy="1.5707963267948966 0 0.52" />
+        <parent link="chassis_base_link" />
+        <child link="right_wheel_link1" />
+        <axis xyz="0.0 0.0 1" />
+        <limit lower="-3.14159" upper="3.14159" effort="100.0" velocity="10.0" />
+    </joint>
+
+    <link name="back_wheel_link1">
+        <inertial>
+            <origin xyz="0.0 0.0 0.014717" rpy="0.0 0.0 0.0" />
+            <mass value="0.670595" />
+            <inertia ixx="0.001918292880" ixy="0.0" ixz="0.0" iyy="0.001918292880" iyz="0.0" izz="0.003557171178" />
+        </inertial>
+        <visual name="">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/chassis/omni/wheel_link.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/chassis/omni/wheel_link.stl" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="back_wheel_joint1" type="continuous">
+        <origin xyz="-0.292925 0 -0.095" rpy="-1.5707963267948966 0 1.5707963267948966" />
+        <parent link="chassis_base_link" />
+        <child link="back_wheel_link1" />
+        <axis xyz="0.0 0.0 1" />
+        <limit lower="-3.14159" upper="3.14159" effort="100.0" velocity="10.0" />
+    </joint>
+
+    <!-- ===== Sensors: LiDAR and IMU ===== -->
+    <link name="livox_frame">
+        <visual name="">
+            <origin xyz="0.0 0.0 0.0" rpy="0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/sensors/mid360s/mid360s.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/sensors/mid360s/mid360s.stl" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="livox_frame_joint" type="fixed">
+        <parent link="chassis_base_link" />
+        <child link="livox_frame" />
+        <origin xyz="0.186 0 0.016" rpy="0 0.0 0.0" />
+    </joint>
+
+    <link name="imu_link">
+        <visual name="">
+            <origin xyz="0.0 0.0 0.0" rpy="0 0.0 0.0" />
+            <geometry>
+                <box size="0.01 0.01 0.01" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <box size="0.01 0.01 0.01" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="imu_joint" type="fixed">
+        <parent link="chassis_base_link" />
+        <child link="imu_link" />
+        <origin xyz="0.0 0 -0.05059" rpy="0 0.0 0.0" />
+    </joint>
+
+    <!-- ===== Torso ===== -->
+    <link name="torso_base_link">
+        <inertial>
+            <origin xyz="-0.000693 -0.012072 0.107218" rpy="0.0 0.0 0.0" />
+            <mass value="5.925" />
+            <inertia ixx="0.029457531" ixy="-0.000056601" ixz="0.000387802" iyy="0.019259063" iyz="-0.002093565" izz="0.017768511" />
+        </inertial>
+        <visual name="">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/torsor/fold/torso_base_link.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/torsor/fold/torso_base_link.stl" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="base_to_torso_base_link" type="fixed">
+        <origin xyz="0.087 0.0 0.0" rpy="0.0 0.0 0.0" />
+        <parent link="chassis_base_link" />
+        <child link="torso_base_link" />
+    </joint>
+
+    <link name="torso_link1">
+        <inertial>
+            <origin xyz="0.30628 -0.00032 0.01475" rpy="0.0 0.0 0.0" />
+            <mass value="6.92223" />
+            <inertia ixx="0.03506569372" ixy="0.00266971496" ixz="0.00512424507" iyy="0.18715210824" iyz="-0.00004224370" izz="0.16017988213" />
+        </inertial>
+        <visual name="">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/torsor/fold/torso_link1.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/torsor/fold/torso_link1.stl" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="torso_joint1" type="revolute">
+        <origin xyz="0.0 0.0 0.136" rpy="1.5707963267948966 -1.5707963267948966 3.1415926535897931" />
+        <parent link="torso_base_link" />
+        <child link="torso_link1" />
+        <axis xyz="0.0 0.0 1" />
+        <limit lower="-1.5707963267948966" upper="1.3962634015954636" effort="100.0" velocity="3.0" />
+    </joint>
+
+    <link name="torso_link2">
+        <inertial>
+            <origin xyz="0.20493 -0.00677 0.00594" rpy="0.0 0.0 0.0" />
+            <mass value="5.67295" />
+            <inertia ixx="0.02467969717" ixy="-0.00219324570" ixz="0.00543929098" iyy="0.14384828408" iyz="-0.00022701445" izz="0.13112152586" />
+        </inertial>
+        <visual name="">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/torsor/fold/torso_link2.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/torsor/fold/torso_link2.stl" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="torso_joint2" type="revolute">
+        <origin xyz="0.4 0.0 0.0" rpy="0 0 0.0" />
+        <parent link="torso_link1" />
+        <child link="torso_link2" />
+        <axis xyz="0.0 0.0 1" />
+        <limit lower="0.0" upper="2.75" effort="100.0" velocity="3.0" />
+    </joint>
+
+    <link name="torso_link3">
+        <inertial>
+            <origin xyz="-0.00012 -0.07880 -0.00092" rpy="0.0 0.0 0.0" />
+            <mass value="2.72066" />
+            <inertia ixx="0.00934175140" ixy="0.00000905110" ixz="-0.00000057722" iyy="0.00556852068" iyz="-0.00016196694" izz="0.00791655833" />
+        </inertial>
+        <visual name="">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/torsor/fold/torso_link3.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/torsor/fold/torso_link3.stl" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="torso_joint3" type="revolute">
+        <origin xyz="0.33 0.0 0.0" rpy="0 0 1.5707963267948966" />
+        <parent link="torso_link2" />
+        <child link="torso_link3" />
+        <axis xyz="0.0 0.0 1" />
+        <limit lower="-1.5" upper="1.75" effort="100.0" velocity="3.0" />
+    </joint>
+
+    <link name="torso_link4">
+        <inertial>
+            <origin xyz="-0.04112 -0.00 0.00065" rpy="0.0 0.0 0.0" />
+            <mass value="4.04" />
+            <inertia ixx="0.04144918" ixy="0.00" ixz="0.000" iyy="0.02792945" iyz="0.000" izz="0.03932260" />
+        </inertial>
+        <visual name="">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/torsor/fold/torso_link4.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/torsor/fold/torso_link4.stl" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="torso_joint4" type="revolute">
+        <origin xyz="0.0 -0.1625 0.0" rpy="1.5707963267948966 0.0 0.0" />
+        <parent link="torso_link3" />
+        <child link="torso_link4" />
+        <axis xyz="0.0 0.0 1" />
+        <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="100.0" velocity="3.0" />
+    </joint>
+
+    <!-- ===== Head ===== -->
+    <link name="head_base_link">
+        <inertial>
+            <origin xyz="-0.00018 -0.00269 -0.00799" rpy="0.0 0.0 0.0" />
+            <mass value="0.31" />
+            <inertia ixx="0.00021959" ixy="0.0" ixz="0.0" iyy="0.00014172" iyz="0.0" izz="0.00017667" />
+        </inertial>
+        <visual name="">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/head/head_base_link.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/head/head_base_link.stl" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="head_base_fixed" type="fixed">
+        <origin xyz="0.0 0.0 0.2085" rpy="0.0 0.0 0.0" />
+        <parent link="torso_link4" />
+        <child link="head_base_link" />
+    </joint>
+
+    <link name="head_link1">
+        <inertial>
+            <origin xyz="-0.00075 -0.03991 0.00044" rpy="0.0 0.0 0.0" />
+            <mass value="0.29" />
+            <inertia ixx="0.00020792" ixy="0.0" ixz="0.0" iyy="0.00013109" iyz="0.0" izz="0.00018611" />
+        </inertial>
+        <visual name="">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/head/head_link1.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/head/head_link1.stl" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="head_joint1" type="revolute">
+        <origin xyz="0.0 0.0 0.0" rpy="-1.5707963267948966 0.0 0.0" />
+        <parent link="head_base_link" />
+        <child link="head_link1" />
+        <axis xyz="0.0 0.0 1" />
+        <limit lower="-0.5" upper="0.9" effort="100.0" velocity="3.0" />
+    </joint>
+
+    <link name="head_link2">
+        <inertial>
+            <origin xyz="0.03071 0.00095 0.06894" rpy="0.0 0.0 0.0" />
+            <mass value="0.35" />
+            <inertia ixx="0.001085" ixy="0.0" ixz="0.0" iyy="0.0011865" iyz="0.0" izz="0.00092792" />
+        </inertial>
+        <visual name="">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/head/head_link2.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/head/head_link2.stl" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="head_joint2" type="revolute">
+        <origin xyz="0.0 -0.06924 0.0" rpy="1.5707963267948966 0.0 0.0" />
+        <parent link="head_link1" />
+        <child link="head_link2" />
+        <axis xyz="0.0 0.0 1" />
+        <limit lower="-1.5708" upper="1.5708" effort="100.0" velocity="3.0" />
+    </joint>
+
+    <!-- ===== Sensors: head cameras ===== -->
+    <link name="fisheye_link">
+        <visual name="">
+            <origin xyz="0.0 0.0 0.0" rpy="0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/sensors/fisheye/fisheye.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/sensors/fisheye/fisheye.stl" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="fisheye_joint" type="fixed">
+        <parent link="head_link2" />
+        <child link="fisheye_link" />
+        <origin xyz="0.06729 -0.02687 0.07972" rpy="0.0 0.0 0.0" />
+    </joint>
+
+    <link name="D405_link">
+        <visual name="">
+            <origin xyz="0.0 0.0 0.0" rpy="0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/sensors/D405/D405.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/sensors/D405/D405.stl" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="D405_joint" type="fixed">
+        <parent link="head_link2" />
+        <child link="D405_link" />
+        <origin xyz="0.0721 0.02497 0.08233" rpy="0.0 0.0 0.0" />
+    </joint>
+
+    <joint name="l_arm_mount" type="fixed">
+        <parent link="torso_link4" />
+        <child link="l_arm_base_link" />
+        <origin xyz="0 0.0625 0.158" rpy="-1.5707963267948966 -1.5707963267948966 0.0" />
+    </joint>
+
+    <!-- ===== Left arm: links ===== -->
+    <link name="l_arm_base_link">
+        <inertial>
+            <origin xyz="-0.00319465997 -0.00005467608 0.04321758463" rpy="0 0 0"/>
+            <mass value="1.06458435"/>
+            <inertia ixx="0.00102659855152" ixy="0.00000186219753" ixz="-0.00000295298037" iyy="0.00114399299508" iyz="-0.00000078763492" izz="0.00090872933022"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_base_link.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_base_link.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="l_arm_link1">
+        <inertial>
+            <origin xyz="-0.00076810578 -0.00005718031 -0.00686372765" rpy="0 0 0"/>
+            <mass value="0.76710504"/>
+            <inertia ixx="0.00066689512233" ixy="0.00000273938306" ixz="0.00001463284987" iyy="0.00054501235592" iyz="0.00000183168344" izz="0.00051509465737"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link1.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link1.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="l_arm_link2">
+        <inertial>
+            <origin xyz="0.00079686657 -0.07890325930 0.00111849422" rpy="0 0 0"/>
+            <mass value="0.69381908"/>
+            <inertia ixx="0.00201093857656" ixy="-0.00002399426785" ixz="-0.00000072824714" iyy="0.00063544232555" iyz="0.00005831284343" izz="0.00181943989593"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link2.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link2.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="l_arm_link3">
+        <inertial>
+            <origin xyz="0.00014513363 -0.00121378766 -0.04861136795" rpy="0 0 0"/>
+            <mass value="0.67246544"/>
+            <inertia ixx="0.00343229961910" ixy="-0.00000026976739" ixz="0.00000305078107" iyy="0.00338662526897" iyz="-0.00003550220027" izz="0.00028853579710"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link3.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link3.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="l_arm_link4">
+        <inertial>
+            <origin xyz="-0.00031334623 -0.05675192422 0.00076056133" rpy="0 0 0"/>
+            <mass value="0.48451414"/>
+            <inertia ixx="0.00050386693505" ixy="-0.00000529675237" ixz="0.00000006134740" iyy="0.00023502068202" iyz="0.00001815932566" izz="0.00040149523118"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link4.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link4.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="l_arm_link5">
+        <inertial>
+            <origin xyz="0.00265591357 0.00201195753 -0.11620855434" rpy="0 0 0"/>
+            <mass value="0.58368405"/>
+            <inertia ixx="0.00089537686723" ixy="0.00000648218232" ixz="-0.00001463346849" iyy="0.00085866122972" iyz="-0.00004035185637" izz="0.00021774946532"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link5.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link5.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="l_arm_link6">
+        <inertial>
+            <origin xyz="0.00009501505 0.00107831174 -0.00019110990" rpy="0 0 0"/>
+            <mass value="0.3140406"/>
+            <inertia ixx="0.00006027211661" ixy="-0.00000024650903" ixz="0.00000015701294" iyy="0.00004699514792" iyz="0.00000004170875" izz="0.00005756771792"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link6.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link6.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="l_arm_link7">
+        <inertial>
+            <origin xyz="-0.00014000 -0.00010000 -0.00275000" rpy="0 0 0"/>
+            <mass value="0.001"/>
+            <inertia ixx="1.1000000000000001e-07" ixy="0" ixz="0" iyy="1.1000000000000001e-07" iyz="0" izz="1.9999999999999999e-07"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link7.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link7.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- ===== Left arm: joints ===== -->
+    <joint name="l_arm_joint1" type="revolute">
+        <origin xyz="0 0 0.138" rpy="0 0 0"/>
+        <parent link="l_arm_base_link"/>
+        <child link="l_arm_link1"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-2.70526" upper="2.70526" effort="100" velocity="5"/>
+    </joint>
+
+    <joint name="l_arm_joint2" type="revolute">
+        <origin xyz="0 0 0" rpy="1.5707963267948966  3.1415926535897931 0"/>
+        <parent link="l_arm_link1"/>
+        <child link="l_arm_link2"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-1.74" upper="1.74" effort="100" velocity="5"/>
+    </joint>
+
+    <joint name="l_arm_joint3" type="revolute">
+        <origin xyz="0 -0.31 0" rpy="-1.5707963267948966  0 3.1415926535897931"/>
+        <parent link="l_arm_link2"/>
+        <child link="l_arm_link3"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-2.75" upper="2.75" effort="100" velocity="5"/>
+    </joint>
+
+    <joint name="l_arm_joint4" type="revolute">
+        <origin xyz="0 0 0" rpy="-1.5707963267948966  0 3.1415926535897931"/>
+        <parent link="l_arm_link3"/>
+        <child link="l_arm_link4"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-1.01" upper="2.14" effort="100" velocity="5"/>
+    </joint>
+
+    <joint name="l_arm_joint5" type="revolute">
+        <origin xyz="0 -0.27001 0" rpy="1.5707963267948966  -1.5707963267948966  0"/>
+        <parent link="l_arm_link4"/>
+        <child link="l_arm_link5"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-2.75" upper="2.75" effort="100" velocity="5"/>
+    </joint>
+
+    <joint name="l_arm_joint6" type="revolute">
+        <origin xyz="0 0 0" rpy="1.5707963267948966  -1.5707963267948966  0"/>
+        <parent link="l_arm_link5"/>
+        <child link="l_arm_link6"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-0.73" upper="0.95" effort="100" velocity="5"/>
+    </joint>
+
+    <joint name="l_arm_joint7" type="revolute">
+        <origin xyz="0 -0.0235 0" rpy="1.5707963267948966 0 0"/>
+        <parent link="l_arm_link6"/>
+        <child link="l_arm_link7"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-1.5707963" upper="1.5707963" effort="100" velocity="5"/>
+    </joint>
+
+    <!-- ===== Left end effector: flange ===== -->
+    <link name="l_flange">
+        <inertial>
+            <origin xyz="0.000253201 -0.000322696 -0.010082901" rpy="0 0 0"/>
+            <mass value="0.04771096"/>
+            <inertia ixx="36.14107e-06" ixy="0" ixz="0" iyy="17.824164e-06" iyz="0" izz="26.95944e-06"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/end_effector/flange.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/end_effector/flange.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="l_flange_joint" type="fixed">
+        <origin xyz="0.031 0 -0.0235" rpy="-1.5707963267948966 0 -1.5707963267948966"/>
+        <parent link="l_arm_link7"/>
+        <child link="l_flange"/>
+    </joint>
+
+    <!-- ===== Left end effector: AGX gripper ===== -->
+    <link name="l_gripper_base_link">
+        <inertial>
+            <origin xyz="-0.000183807162235591 8.05033155577911E-05 0.0321436689908876" rpy="0 0 0"/>
+            <mass value="0.45"/>
+            <inertia ixx="0.000466587336445" ixy="0" ixz="0" iyy="0.000208793681739" iyz="0" izz="0.000443633623295"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0.000003" rpy="0 0 3.141592653589793"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_base_link.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0.000003" rpy="0 0 3.141592653589793"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_base_link.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="l_gripper_base_joint" type="fixed">
+        <origin xyz="0 0 0.006" rpy="0 0 0"/>
+        <parent link="l_flange"/>
+        <child link="l_gripper_base_link"/>
+    </joint>
+
+    <link name="l_gripper_link"/>
+
+    <joint name="l_gripper" type="prismatic">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <parent link="l_gripper_base_link"/>
+        <child link="l_gripper_link"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="0" upper="0.1" effort="10" velocity="3"/>
+    </joint>
+
+    <link name="l_gripper_link1">
+        <inertial>
+            <origin xyz="0.00065123185041968 -0.0491929869131989 0.00972258769184025" rpy="0 0 0"/>
+            <mass value="0.025"/>
+            <inertia ixx="1.0831334372e-05" ixy="3.32108655243e-07" ixz="-5.17776964242e-08" iyy="5.43941050918e-06" iyz="1.75746071559e-06" izz="1.41828415054e-05"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_link1.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_link1.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="l_gripper_joint1" type="prismatic">
+        <origin xyz="0 0 0.138" rpy="1.5707963267948966 0 3.1415926535897931"/>
+        <parent link="l_gripper_base_link"/>
+        <child link="l_gripper_link1"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="0" upper="0.05" effort="10" velocity="3"/>
+        <mimic joint="l_gripper" multiplier="0.5" offset="0.0"/>
+    </joint>
+
+    <link name="l_gripper_link2">
+        <inertial>
+            <origin xyz="0.00065123185041968 -0.0491929869131989 0.00972258769184025" rpy="0 0 0"/>
+            <mass value="0.025"/>
+            <inertia ixx="1.0831334372e-05" ixy="3.32108655243e-07" ixz="-5.17776964242e-08" iyy="5.43941050918e-06" iyz="1.75746071559e-06" izz="1.41828415054e-05"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_link2.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_link2.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="l_gripper_joint2" type="prismatic">
+        <origin xyz="0 0 0.138" rpy="1.5707963267948966 0 0"/>
+        <parent link="l_gripper_base_link"/>
+        <child link="l_gripper_link2"/>
+        <axis xyz="0 0 -1"/>
+        <limit lower="-0.05" upper="0" effort="10" velocity="3"/>
+        <mimic joint="l_gripper" multiplier="-0.5" offset="0.0"/>
+    </joint>
+
+    <link name="l_gripper_tip"/>
+
+    <joint name="l_gripper_tip_joint" type="fixed">
+        <origin xyz="0 0 0.138" rpy="0 0 0"/>
+        <parent link="l_gripper_base_link"/>
+        <child link="l_gripper_tip"/>
+    </joint>
+
+    <joint name="r_arm_mount" type="fixed">
+        <parent link="torso_link4" />
+        <child link="r_arm_base_link" />
+        <origin xyz="0 -0.0625 0.158" rpy="1.5707963267948966 -1.5707963267948966 0.0" />
+    </joint>
+
+    <!-- ===== Right arm: links ===== -->
+    <link name="r_arm_base_link">
+        <inertial>
+            <origin xyz="-0.00319465997 -0.00005467608 0.04321758463" rpy="0 0 0"/>
+            <mass value="1.06458435"/>
+            <inertia ixx="0.00102659855152" ixy="0.00000186219753" ixz="-0.00000295298037" iyy="0.00114399299508" iyz="-0.00000078763492" izz="0.00090872933022"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_base_link.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_base_link.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="r_arm_link1">
+        <inertial>
+            <origin xyz="-0.00076810578 -0.00005718031 -0.00686372765" rpy="0 0 0"/>
+            <mass value="0.76710504"/>
+            <inertia ixx="0.00066689512233" ixy="0.00000273938306" ixz="0.00001463284987" iyy="0.00054501235592" iyz="0.00000183168344" izz="0.00051509465737"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link1.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link1.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="r_arm_link2">
+        <inertial>
+            <origin xyz="0.00079686657 -0.07890325930 0.00111849422" rpy="0 0 0"/>
+            <mass value="0.69381908"/>
+            <inertia ixx="0.00201093857656" ixy="-0.00002399426785" ixz="-0.00000072824714" iyy="0.00063544232555" iyz="0.00005831284343" izz="0.00181943989593"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link2.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link2.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="r_arm_link3">
+        <inertial>
+            <origin xyz="0.00014513363 -0.00121378766 -0.04861136795" rpy="0 0 0"/>
+            <mass value="0.67246544"/>
+            <inertia ixx="0.00343229961910" ixy="-0.00000026976739" ixz="0.00000305078107" iyy="0.00338662526897" iyz="-0.00003550220027" izz="0.00028853579710"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link3.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link3.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="r_arm_link4">
+        <inertial>
+            <origin xyz="-0.00031334623 -0.05675192422 0.00076056133" rpy="0 0 0"/>
+            <mass value="0.48451414"/>
+            <inertia ixx="0.00050386693505" ixy="-0.00000529675237" ixz="0.00000006134740" iyy="0.00023502068202" iyz="0.00001815932566" izz="0.00040149523118"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link4.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link4.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="r_arm_link5">
+        <inertial>
+            <origin xyz="0.00265591357 0.00201195753 -0.11620855434" rpy="0 0 0"/>
+            <mass value="0.58368405"/>
+            <inertia ixx="0.00089537686723" ixy="0.00000648218232" ixz="-0.00001463346849" iyy="0.00085866122972" iyz="-0.00004035185637" izz="0.00021774946532"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link5.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link5.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="r_arm_link6">
+        <inertial>
+            <origin xyz="0.00009501505 0.00107831174 -0.00019110990" rpy="0 0 0"/>
+            <mass value="0.3140406"/>
+            <inertia ixx="0.00006027211661" ixy="-0.00000024650903" ixz="0.00000015701294" iyy="0.00004699514792" iyz="0.00000004170875" izz="0.00005756771792"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link6.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link6.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="r_arm_link7">
+        <inertial>
+            <origin xyz="-0.00014000 -0.00010000 -0.00275000" rpy="0 0 0"/>
+            <mass value="0.001"/>
+            <inertia ixx="1.1000000000000001e-07" ixy="0" ixz="0" iyy="1.1000000000000001e-07" iyz="0" izz="1.9999999999999999e-07"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link7.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link7.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- ===== Right arm: joints ===== -->
+    <joint name="r_arm_joint1" type="revolute">
+        <origin xyz="0 0 0.138" rpy="0 0 0"/>
+        <parent link="r_arm_base_link"/>
+        <child link="r_arm_link1"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-2.70526" upper="2.70526" effort="100" velocity="5"/>
+    </joint>
+
+    <joint name="r_arm_joint2" type="revolute">
+        <origin xyz="0 0 0" rpy="1.5707963267948966  3.1415926535897931 0"/>
+        <parent link="r_arm_link1"/>
+        <child link="r_arm_link2"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-1.74" upper="1.74" effort="100" velocity="5"/>
+    </joint>
+
+    <joint name="r_arm_joint3" type="revolute">
+        <origin xyz="0 -0.31 0" rpy="-1.5707963267948966  0 3.1415926535897931"/>
+        <parent link="r_arm_link2"/>
+        <child link="r_arm_link3"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-2.75" upper="2.75" effort="100" velocity="5"/>
+    </joint>
+
+    <joint name="r_arm_joint4" type="revolute">
+        <origin xyz="0 0 0" rpy="-1.5707963267948966  0 3.1415926535897931"/>
+        <parent link="r_arm_link3"/>
+        <child link="r_arm_link4"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-1.01" upper="2.14" effort="100" velocity="5"/>
+    </joint>
+
+    <joint name="r_arm_joint5" type="revolute">
+        <origin xyz="0 -0.27001 0" rpy="1.5707963267948966  -1.5707963267948966  0"/>
+        <parent link="r_arm_link4"/>
+        <child link="r_arm_link5"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-2.75" upper="2.75" effort="100" velocity="5"/>
+    </joint>
+
+    <joint name="r_arm_joint6" type="revolute">
+        <origin xyz="0 0 0" rpy="1.5707963267948966  -1.5707963267948966  0"/>
+        <parent link="r_arm_link5"/>
+        <child link="r_arm_link6"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-0.73" upper="0.95" effort="100" velocity="5"/>
+    </joint>
+
+    <joint name="r_arm_joint7" type="revolute">
+        <origin xyz="0 -0.0235 0" rpy="1.5707963267948966 0 0"/>
+        <parent link="r_arm_link6"/>
+        <child link="r_arm_link7"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-1.5707963" upper="1.5707963" effort="100" velocity="5"/>
+    </joint>
+
+    <!-- ===== Right end effector: flange ===== -->
+    <link name="r_flange">
+        <inertial>
+            <origin xyz="0.000253201 -0.000322696 -0.010082901" rpy="0 0 0"/>
+            <mass value="0.04771096"/>
+            <inertia ixx="36.14107e-06" ixy="0" ixz="0" iyy="17.824164e-06" iyz="0" izz="26.95944e-06"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/end_effector/flange.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/end_effector/flange.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="r_flange_joint" type="fixed">
+        <origin xyz="0.031 0 -0.0235" rpy="-1.5707963267948966 0 -1.5707963267948966"/>
+        <parent link="r_arm_link7"/>
+        <child link="r_flange"/>
+    </joint>
+
+    <!-- ===== Right end effector: AGX gripper ===== -->
+    <link name="r_gripper_base_link">
+        <inertial>
+            <origin xyz="-0.000183807162235591 8.05033155577911E-05 0.0321436689908876" rpy="0 0 0"/>
+            <mass value="0.45"/>
+            <inertia ixx="0.000466587336445" ixy="0" ixz="0" iyy="0.000208793681739" iyz="0" izz="0.000443633623295"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0.000003" rpy="0 0 3.141592653589793"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_base_link.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0.000003" rpy="0 0 3.141592653589793"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_base_link.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="r_gripper_base_joint" type="fixed">
+        <origin xyz="0 0 0.006" rpy="0 0 0"/>
+        <parent link="r_flange"/>
+        <child link="r_gripper_base_link"/>
+    </joint>
+
+    <link name="r_gripper_link"/>
+
+    <joint name="r_gripper" type="prismatic">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <parent link="r_gripper_base_link"/>
+        <child link="r_gripper_link"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="0" upper="0.1" effort="10" velocity="3"/>
+    </joint>
+
+    <link name="r_gripper_link1">
+        <inertial>
+            <origin xyz="0.00065123185041968 -0.0491929869131989 0.00972258769184025" rpy="0 0 0"/>
+            <mass value="0.025"/>
+            <inertia ixx="1.0831334372e-05" ixy="3.32108655243e-07" ixz="-5.17776964242e-08" iyy="5.43941050918e-06" iyz="1.75746071559e-06" izz="1.41828415054e-05"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_link1.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_link1.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="r_gripper_joint1" type="prismatic">
+        <origin xyz="0 0 0.138" rpy="1.5707963267948966 0 3.1415926535897931"/>
+        <parent link="r_gripper_base_link"/>
+        <child link="r_gripper_link1"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="0" upper="0.05" effort="10" velocity="3"/>
+        <mimic joint="r_gripper" multiplier="0.5" offset="0.0"/>
+    </joint>
+
+    <link name="r_gripper_link2">
+        <inertial>
+            <origin xyz="0.00065123185041968 -0.0491929869131989 0.00972258769184025" rpy="0 0 0"/>
+            <mass value="0.025"/>
+            <inertia ixx="1.0831334372e-05" ixy="3.32108655243e-07" ixz="-5.17776964242e-08" iyy="5.43941050918e-06" iyz="1.75746071559e-06" izz="1.41828415054e-05"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_link2.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_link2.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="r_gripper_joint2" type="prismatic">
+        <origin xyz="0 0 0.138" rpy="1.5707963267948966 0 0"/>
+        <parent link="r_gripper_base_link"/>
+        <child link="r_gripper_link2"/>
+        <axis xyz="0 0 -1"/>
+        <limit lower="-0.05" upper="0" effort="10" velocity="3"/>
+        <mimic joint="r_gripper" multiplier="-0.5" offset="0.0"/>
+    </joint>
+
+    <link name="r_gripper_tip"/>
+
+    <joint name="r_gripper_tip_joint" type="fixed">
+        <origin xyz="0 0 0.138" rpy="0 0 0"/>
+        <parent link="r_gripper_base_link"/>
+        <child link="r_gripper_tip"/>
+    </joint>
+
+</robot>

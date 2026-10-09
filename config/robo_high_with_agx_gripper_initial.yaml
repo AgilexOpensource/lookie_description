@@ -1,0 +1,24 @@
+# Home pose for RViz / joint_state_publisher (aligned with ik_control robo_high initial_q)
+zeros:
+  torso_joint1: -1.04719
+  torso_joint2: 1.74533
+  torso_joint3: -0.69813
+  torso_joint4: 0.0
+  head_joint1: 0.0
+  head_joint2: 0.0
+  l_arm_joint1: 0.0
+  l_arm_joint2: 1.57
+  l_arm_joint3: -1.57
+  l_arm_joint4: 1.57
+  l_arm_joint5: 0.0
+  l_arm_joint6: 0.0
+  l_arm_joint7: 0.0
+  l_gripper: 0.0
+  r_arm_joint1: 0.0
+  r_arm_joint2: 1.57
+  r_arm_joint3: 1.57
+  r_arm_joint4: 1.57
+  r_arm_joint5: 0.0
+  r_arm_joint6: 0.0
+  r_arm_joint7: 0.0
+  r_gripper: 0.0

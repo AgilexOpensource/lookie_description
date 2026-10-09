@@ -1,0 +1,34 @@
+# Home pose for RViz / joint_state_publisher (robo_high with Revo2 hands)
+zeros:
+  torso_joint1: -1.04719
+  torso_joint2: 1.74533
+  torso_joint3: -0.69813
+  torso_joint4: 0.0
+  head_joint1: 0.0
+  head_joint2: 0.0
+  l_arm_joint1: 0.0
+  l_arm_joint2: 1.57
+  l_arm_joint3: -1.57
+  l_arm_joint4: 1.57
+  l_arm_joint5: 1.57
+  l_arm_joint6: 0.0
+  l_arm_joint7: 0.0
+  left_thumb_metacarpal_joint: 0.0
+  left_thumb_proximal_joint: 0.0
+  left_index_proximal_joint: 0.0
+  left_middle_proximal_joint: 0.0
+  left_ring_proximal_joint: 0.0
+  left_pinky_proximal_joint: 0.0
+  r_arm_joint1: 0.0
+  r_arm_joint2: 1.57
+  r_arm_joint3: 1.57
+  r_arm_joint4: 1.57
+  r_arm_joint5: -1.57
+  r_arm_joint6: 0.0
+  r_arm_joint7: 0.0
+  right_thumb_metacarpal_joint: 0.0
+  right_thumb_proximal_joint: 0.0
+  right_index_proximal_joint: 0.0
+  right_middle_proximal_joint: 0.0
+  right_ring_proximal_joint: 0.0
+  right_pinky_proximal_joint: 0.0
