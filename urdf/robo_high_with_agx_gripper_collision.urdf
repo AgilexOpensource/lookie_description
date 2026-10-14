@@ -6,9 +6,9 @@
     <!-- Wheel bottoms: ~0.198 m below chassis_base_link; initial z for ground at z=0: ~0.198 m. -->
     <link name="chassis_base_link">
         <inertial>
-            <origin xyz="-0.0800321584933348 -5.67818460071695e-05 -0.0623304049673215" rpy="0 0 0" />
-            <mass value="68.01" />
-            <inertia ixx="2.88791123269121" ixy="0.000794506625541299" ixz="0.0123562515063485" iyy="1.08394400587765" iyz="-5.63899988640391e-05" izz="3.53711672373859" />
+            <origin xyz="-0.04619 -0.59e-05 -0.06664" rpy="0 0 0" />
+            <mass value="51.68469" />
+            <inertia ixx="2.19468897" ixy="0.00060379" ixz="0.00939022" iyy="0.82375106" iyz="-0.00004285" izz="2.68805736" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -203,7 +203,7 @@
         <parent link="torso_base_link" />
         <child link="torso_link1" />
         <axis xyz="0.0 0.0 1" />
-        <limit lower="-1.5707963267948966" upper="1.3962634015954636" effort="100.0" velocity="3.0" />
+        <limit lower="-1.5707963267948966" upper="1.3962634015954636" effort="252.0" velocity="3.0" />
     </joint>
 
     <link name="torso_link2">
@@ -231,14 +231,14 @@
         <parent link="torso_link1" />
         <child link="torso_link2" />
         <axis xyz="0.0 0.0 1" />
-        <limit lower="0.0" upper="2.75" effort="100.0" velocity="3.0" />
+        <limit lower="0.0" upper="2.75" effort="252.0" velocity="3.0" />
     </joint>
 
     <link name="torso_link3">
         <inertial>
-            <origin xyz="-0.00012 -0.07880 -0.00092" rpy="0.0 0.0 0.0" />
-            <mass value="2.72066" />
-            <inertia ixx="0.00934175140" ixy="0.00000905110" ixz="-0.00000057722" iyy="0.00556852068" iyz="-0.00016196694" izz="0.00791655833" />
+            <origin xyz="-0.00011 -0.08045 -0.00055" rpy="0.0 0.0 0.0" />
+            <mass value="2.97205" />
+            <inertia ixx="0.01091737" ixy="-0.00000851" ixz="0.00000045" iyy="0.00633708" iyz="0.00009480" izz="0.00919713" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -259,14 +259,14 @@
         <parent link="torso_link2" />
         <child link="torso_link3" />
         <axis xyz="0.0 0.0 1" />
-        <limit lower="-1.5" upper="1.75" effort="100.0" velocity="3.0" />
+        <limit lower="-1.5" upper="1.75" effort="150.0" velocity="3.0" />
     </joint>
 
     <link name="torso_link4">
         <inertial>
-            <origin xyz="-0.04112 -0.00 0.00065" rpy="0.0 0.0 0.0" />
-            <mass value="4.04" />
-            <inertia ixx="0.04144918" ixy="0.00" ixz="0.000" iyy="0.02792945" iyz="0.000" izz="0.03932260" />
+            <origin xyz="-0.05866 0.00117 0.09023" rpy="0.0 0.0 0.0" />
+            <mass value="5.1" />
+            <inertia ixx="0.05506738" ixy="0.00011414" ixz="0.00114706" iyy="0.04946044" iyz="0.00002956" izz="0.03672963" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -287,7 +287,7 @@
         <parent link="torso_link3" />
         <child link="torso_link4" />
         <axis xyz="0.0 0.0 1" />
-        <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="100.0" velocity="3.0" />
+        <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="90.0" velocity="3.0" />
     </joint>
 
     <!-- ===== Head ===== -->

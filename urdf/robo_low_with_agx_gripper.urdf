@@ -347,7 +347,7 @@
         <parent link="chassis_base_link" />
         <child link="torso_link1" />
         <origin xyz="0 0 0.685" rpy="0.0 0.0 0.0" />
-        <limit lower="0" upper="0.4" effort="100.0" velocity="0.01" />
+        <limit lower="0" upper="0.4" effort="300.0" velocity="0.01" />
         <axis xyz="0.0 0.0 1" />
     </joint>
 
@@ -355,7 +355,7 @@
         <inertial>
             <origin xyz="-0.01539 -0.23104 0.0005" rpy="0.0 0.0 0.0" />
             <mass value="7.9" />
-            <inertia ixx="0.10729522" ixy="0.0" ixz="0.0" iyy="0.05545726" iyz="0.0" izz="0.1058095" />
+            <inertia ixx="0.12594832" ixy="-0.00130222" ixz="-0.00016546" iyy="0.06509842" iyz="-0.00016828" izz="0.12420431" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -375,7 +375,7 @@
         <parent link="torso_link1" />
         <child link="torso_link2" />
         <origin xyz="0 0 0.0" rpy="-1.5707963267948966 0.0 0.0" />
-        <limit lower="-1.55225" upper="1.55225" effort="100.0" velocity="3.0" />
+        <limit lower="-1.55225" upper="1.55225" effort="150.0" velocity="3.0" />
         <axis xyz="0.0 0.0 1" />
     </joint>
 
