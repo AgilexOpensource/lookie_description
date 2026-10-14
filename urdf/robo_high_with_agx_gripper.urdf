@@ -6,9 +6,9 @@
     <!-- Wheel bottoms: ~0.198 m below chassis_base_link; initial z for ground at z=0: ~0.198 m. -->
     <link name="chassis_base_link">
         <inertial>
-            <origin xyz="-0.04619 -0.59e-05 -0.06664" rpy="0 0 0" />
-            <mass value="51.68469" />
-            <inertia ixx="2.19468897" ixy="0.00060379" ixz="0.00939022" iyy="0.82375106" iyz="-0.00004285" izz="2.68805736" />
+            <origin xyz="-0.05184 -0.00066 -0.06318" rpy="0 0 0" />
+            <mass value="45.99722" />
+            <inertia ixx="1.63180189178" ixy="0.00171968776" ixz="0.01602697612" iyy="0.91055601891" iyz="-0.00158632183" izz="2.27471007092" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -26,9 +26,9 @@
 
     <link name="left_wheel_link1">
         <inertial>
-            <origin xyz="0.0 0.0 0.014717" rpy="0.0 0.0 0.0" />
-            <mass value="0.670595" />
-            <inertia ixx="0.001918292880" ixy="0.0" ixz="0.0" iyy="0.001918292880" iyz="0.0" izz="0.003557171178" />
+            <origin xyz="0.0 0.000001 0.001112" rpy="0.0 0.0 0.0" />
+            <mass value="1.800" />
+            <inertia ixx="0.004651275" ixy="-0.000000007" ixz="-0.000000005" iyy="0.004651294" iyz="-0.000000003" izz="0.008764829" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -54,9 +54,9 @@
 
     <link name="right_wheel_link1">
         <inertial>
-            <origin xyz="0.0 0.0 0.014717" rpy="0.0 0.0 0.0" />
-            <mass value="0.670595" />
-            <inertia ixx="0.001918292880" ixy="0.0" ixz="0.0" iyy="0.001918292880" iyz="0.0" izz="0.003557171178" />
+            <origin xyz="0.0 0.000001 0.001112" rpy="0.0 0.0 0.0" />
+            <mass value="1.800" />
+            <inertia ixx="0.004651275" ixy="-0.000000007" ixz="-0.000000005" iyy="0.004651294" iyz="-0.000000003" izz="0.008764829" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -82,9 +82,9 @@
 
     <link name="back_wheel_link1">
         <inertial>
-            <origin xyz="0.0 0.0 0.014717" rpy="0.0 0.0 0.0" />
-            <mass value="0.670595" />
-            <inertia ixx="0.001918292880" ixy="0.0" ixz="0.0" iyy="0.001918292880" iyz="0.0" izz="0.003557171178" />
+            <origin xyz="0.0 0.000001 0.001112" rpy="0.0 0.0 0.0" />
+            <mass value="1.800" />
+            <inertia ixx="0.004651275" ixy="-0.000000007" ixz="-0.000000005" iyy="0.004651294" iyz="-0.000000003" izz="0.008764829" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -156,7 +156,7 @@
         <inertial>
             <origin xyz="-0.000693 -0.012072 0.107218" rpy="0.0 0.0 0.0" />
             <mass value="5.925" />
-            <inertia ixx="0.029457531" ixy="-0.000056601" ixz="0.000387802" iyy="0.019259063" iyz="-0.002093565" izz="0.017768511" />
+            <inertia ixx="0.029457531" ixy="0.000056601" ixz="-0.000387802" iyy="0.019259063" iyz="0.002093565" izz="0.017768511" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -180,9 +180,9 @@
 
     <link name="torso_link1">
         <inertial>
-            <origin xyz="0.30628 -0.00032 0.01475" rpy="0.0 0.0 0.0" />
-            <mass value="6.92223" />
-            <inertia ixx="0.03506569372" ixy="0.00266971496" ixz="0.00512424507" iyy="0.18715210824" iyz="-0.00004224370" izz="0.16017988213" />
+            <origin xyz="0.30195419711 -0.00045049292 0.01912799404" rpy="0.0 0.0 0.0" />
+            <mass value="6.61708621118" />
+            <inertia ixx="0.03201195032076773" ixy="-0.00258533909415559" ixz="-0.00796688176330078" iyy="0.18129729104406700" iyz="-0.00004330659708759" izz="0.15704998176229817" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -208,9 +208,9 @@
 
     <link name="torso_link2">
         <inertial>
-            <origin xyz="0.20493 -0.00677 0.00594" rpy="0.0 0.0 0.0" />
-            <mass value="5.67295" />
-            <inertia ixx="0.02467969717" ixy="-0.00219324570" ixz="0.00543929098" iyy="0.14384828408" iyz="-0.00022701445" izz="0.13112152586" />
+            <origin xyz="0.19782 -0.00673 0.01010" rpy="0.0 0.0 0.0" />
+            <mass value="5.36780" />
+            <inertia ixx="0.02278173614" ixy="0.00216375526" ixz="-0.00839047016" iyy="0.13691259647" iyz="0.00024428982" izz="0.12575970612" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -238,7 +238,7 @@
         <inertial>
             <origin xyz="-0.00011 -0.08045 -0.00055" rpy="0.0 0.0 0.0" />
             <mass value="2.97205" />
-            <inertia ixx="0.01091737" ixy="-0.00000851" ixz="0.00000045" iyy="0.00633708" iyz="0.00009480" izz="0.00919713" />
+            <inertia ixx="0.01091736950" ixy="-0.00000851076" ixz="0.00000045420" iyy="0.00633708345" iyz="0.00009479694" izz="0.00919712852" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -264,9 +264,9 @@
 
     <link name="torso_link4">
         <inertial>
-            <origin xyz="-0.05866 0.00117 0.09023" rpy="0.0 0.0 0.0" />
-            <mass value="5.1" />
-            <inertia ixx="0.05506738" ixy="0.00011414" ixz="0.00114706" iyy="0.04946044" iyz="0.00002956" izz="0.03672963" />
+            <origin xyz="-0.015389 0.000502 0.068543" rpy="0.0 0.0 0.0" />
+            <mass value="6.730" />
+            <inertia ixx="0.107295217815" ixy="-0.000140957498" ixz="0.001109357313" iyy="0.105804977954" iyz="0.000143361189" izz="0.055457263784" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -295,7 +295,7 @@
         <inertial>
             <origin xyz="-0.00018 -0.00269 -0.00799" rpy="0.0 0.0 0.0" />
             <mass value="0.31" />
-            <inertia ixx="0.00021959" ixy="0.0" ixz="0.0" iyy="0.00014172" iyz="0.0" izz="0.00017667" />
+            <inertia ixx="0.00021959" ixy="-0.00000027" ixz="-0.00000016" iyy="0.00014172" iyz="-0.00000721" izz="0.00017667" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -321,7 +321,7 @@
         <inertial>
             <origin xyz="-0.00075 -0.03991 0.00044" rpy="0.0 0.0 0.0" />
             <mass value="0.29" />
-            <inertia ixx="0.00020792" ixy="0.0" ixz="0.0" iyy="0.00013109" iyz="0.0" izz="0.00018611" />
+            <inertia ixx="0.00020792" ixy="-0.00000126" ixz="-0.00000005" iyy="0.00013109" iyz="-0.00000794" izz="0.00018611" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -349,7 +349,7 @@
         <inertial>
             <origin xyz="0.03071 0.00095 0.06894" rpy="0.0 0.0 0.0" />
             <mass value="0.35" />
-            <inertia ixx="0.001085" ixy="0.0" ixz="0.0" iyy="0.0011865" iyz="0.0" izz="0.00092792" />
+            <inertia ixx="0.001085" ixy="-0.00000970" ixz="-0.00006772" iyy="0.0011865" iyz="-0.00000338" izz="0.00092792" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
