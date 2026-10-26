@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 
-<robot name="ROBO">
+<robot name="lookie">
 
     <!-- ===== Chassis ===== -->
     <!-- Wheel bottoms: ~0.035 m below chassis_base_link; initial z for ground at z=0: ~0.035 m. -->
@@ -13,7 +13,7 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/chassis/diff/base_link.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/base_link.dae" />
             </geometry>
         </visual>
         <collision>
@@ -33,7 +33,7 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/chassis/diff/right_wheel_link.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/right_wheel_link.dae" />
             </geometry>
         </visual>
     </link>
@@ -56,7 +56,7 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/chassis/diff/left_wheel_link.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/left_wheel_link.dae" />
             </geometry>
         </visual>
     </link>
@@ -79,7 +79,7 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/chassis/diff/front_caster_wheel_base_link.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/front_caster_wheel_base_link.dae" />
             </geometry>
         </visual>
     </link>
@@ -100,7 +100,7 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/chassis/diff/front_caster_wheel_link.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/front_caster_wheel_link.dae" />
             </geometry>
         </visual>
     </link>
@@ -121,7 +121,7 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/chassis/diff/front_caster_wheel_base_link.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/front_caster_wheel_base_link.dae" />
             </geometry>
         </visual>
     </link>
@@ -142,7 +142,7 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/chassis/diff/front_caster_wheel_link.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/front_caster_wheel_link.dae" />
             </geometry>
         </visual>
     </link>
@@ -163,7 +163,7 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/chassis/diff/back_caster_base_link.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/back_caster_base_link.dae" />
             </geometry>
         </visual>
     </link>
@@ -184,7 +184,7 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/chassis/diff/front_caster_wheel_link.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/front_caster_wheel_link.dae" />
             </geometry>
         </visual>
     </link>
@@ -201,13 +201,13 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/sensors/mid360s/mid360s.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/sensors/mid360s/mid360s.dae" />
             </geometry>
         </visual>
         <collision>
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/sensors/mid360s/mid360s.stl" />
+                <mesh filename="package://lookie_description/urdf/meshes/sensors/mid360s/mid360s.stl" />
             </geometry>
         </collision>
     </link>
@@ -258,13 +258,13 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/torsor/lift/torso_base_link.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/torsor/lift/torso_base_link.dae" />
             </geometry>
         </visual>
         <collision>
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/torsor/lift/torso_base_link.stl" />
+                <mesh filename="package://lookie_description/urdf/meshes/torsor/lift/torso_base_link.stl" />
             </geometry>
         </collision>
     </link>
@@ -284,13 +284,13 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/torsor/lift/torso_link1.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/torsor/lift/torso_link1.dae" />
             </geometry>
         </visual>
         <collision>
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/torsor/lift/torso_link1.stl" />
+                <mesh filename="package://lookie_description/urdf/meshes/torsor/lift/torso_link1.stl" />
             </geometry>
         </collision>
     </link>
@@ -312,13 +312,13 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/torsor/lift/torso_link2.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/torsor/lift/torso_link2.dae" />
             </geometry>
         </visual>
         <collision>
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/torsor/lift/torso_link2.stl" />
+                <mesh filename="package://lookie_description/urdf/meshes/torsor/lift/torso_link2.stl" />
             </geometry>
         </collision>
     </link>
@@ -341,13 +341,13 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/head/head_base_link.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/head/head_base_link.dae" />
             </geometry>
         </visual>
         <collision>
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/head/head_base_link.stl" />
+                <mesh filename="package://lookie_description/urdf/meshes/head/head_base_link.stl" />
             </geometry>
         </collision>
     </link>
@@ -368,13 +368,13 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/head/head_link1.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/head/head_link1.dae" />
             </geometry>
         </visual>
         <collision>
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/head/head_link1.stl" />
+                <mesh filename="package://lookie_description/urdf/meshes/head/head_link1.stl" />
             </geometry>
         </collision>
     </link>
@@ -396,13 +396,13 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/head/head_link2.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/head/head_link2.dae" />
             </geometry>
         </visual>
         <collision>
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/head/head_link2.stl" />
+                <mesh filename="package://lookie_description/urdf/meshes/head/head_link2.stl" />
             </geometry>
         </collision>
     </link>
@@ -420,13 +420,13 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/sensors/fisheye/fisheye.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/sensors/fisheye/fisheye.dae" />
             </geometry>
         </visual>
         <collision>
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/sensors/fisheye/fisheye.stl" />
+                <mesh filename="package://lookie_description/urdf/meshes/sensors/fisheye/fisheye.stl" />
             </geometry>
         </collision>
     </link>
@@ -441,13 +441,13 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/sensors/D405/D405.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/sensors/D405/D405.dae" />
             </geometry>
         </visual>
         <collision>
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/sensors/D405/D405.stl" />
+                <mesh filename="package://lookie_description/urdf/meshes/sensors/D405/D405.stl" />
             </geometry>
         </collision>
     </link>
@@ -474,13 +474,13 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_base_link.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_base_link.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_base_link.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_base_link.stl"/>
             </geometry>
         </collision>
     </link>
@@ -494,13 +494,13 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link1.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link1.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link1.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link1.stl"/>
             </geometry>
         </collision>
     </link>
@@ -514,13 +514,13 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link2.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link2.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link2.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link2.stl"/>
             </geometry>
         </collision>
     </link>
@@ -534,13 +534,13 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link3.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link3.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link3.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link3.stl"/>
             </geometry>
         </collision>
     </link>
@@ -554,13 +554,13 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link4.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link4.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link4.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link4.stl"/>
             </geometry>
         </collision>
     </link>
@@ -574,13 +574,13 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link5.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link5.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link5.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link5.stl"/>
             </geometry>
         </collision>
     </link>
@@ -594,13 +594,13 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link6.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link6.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link6.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link6.stl"/>
             </geometry>
         </collision>
     </link>
@@ -614,13 +614,13 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link7.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link7.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link7.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link7.stl"/>
             </geometry>
         </collision>
     </link>
@@ -692,13 +692,13 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/end_effector/flange.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/end_effector/flange.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/end_effector/flange.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/end_effector/flange.stl"/>
             </geometry>
         </collision>
     </link>
@@ -719,13 +719,13 @@
         <visual>
             <origin xyz="0 0 0.000003" rpy="0 0 3.141592653589793"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_base_link.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/end_effector/agx_gripper/gripper_base_link.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0.000003" rpy="0 0 3.141592653589793"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_base_link.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/end_effector/agx_gripper/gripper_base_link.stl"/>
             </geometry>
         </collision>
     </link>
@@ -755,13 +755,13 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_link1.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/end_effector/agx_gripper/gripper_link1.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_link1.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/end_effector/agx_gripper/gripper_link1.stl"/>
             </geometry>
         </collision>
     </link>
@@ -784,13 +784,13 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_link2.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/end_effector/agx_gripper/gripper_link2.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_link2.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/end_effector/agx_gripper/gripper_link2.stl"/>
             </geometry>
         </collision>
     </link>
@@ -828,13 +828,13 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_base_link.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_base_link.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_base_link.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_base_link.stl"/>
             </geometry>
         </collision>
     </link>
@@ -848,13 +848,13 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link1.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link1.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link1.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link1.stl"/>
             </geometry>
         </collision>
     </link>
@@ -868,13 +868,13 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link2.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link2.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link2.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link2.stl"/>
             </geometry>
         </collision>
     </link>
@@ -888,13 +888,13 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link3.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link3.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link3.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link3.stl"/>
             </geometry>
         </collision>
     </link>
@@ -908,13 +908,13 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link4.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link4.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link4.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link4.stl"/>
             </geometry>
         </collision>
     </link>
@@ -928,13 +928,13 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link5.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link5.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link5.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link5.stl"/>
             </geometry>
         </collision>
     </link>
@@ -948,13 +948,13 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link6.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link6.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link6.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link6.stl"/>
             </geometry>
         </collision>
     </link>
@@ -968,13 +968,13 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link7.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link7.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/nero/arm_link7.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/nero/arm_link7.stl"/>
             </geometry>
         </collision>
     </link>
@@ -1046,13 +1046,13 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/end_effector/flange.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/end_effector/flange.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/end_effector/flange.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/end_effector/flange.stl"/>
             </geometry>
         </collision>
     </link>
@@ -1073,13 +1073,13 @@
         <visual>
             <origin xyz="0 0 0.000003" rpy="0 0 3.141592653589793"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_base_link.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/end_effector/agx_gripper/gripper_base_link.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0.000003" rpy="0 0 3.141592653589793"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_base_link.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/end_effector/agx_gripper/gripper_base_link.stl"/>
             </geometry>
         </collision>
     </link>
@@ -1109,13 +1109,13 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_link1.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/end_effector/agx_gripper/gripper_link1.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_link1.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/end_effector/agx_gripper/gripper_link1.stl"/>
             </geometry>
         </collision>
     </link>
@@ -1138,13 +1138,13 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_link2.dae"/>
+                <mesh filename="package://lookie_description/urdf/meshes/end_effector/agx_gripper/gripper_link2.dae"/>
             </geometry>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <mesh filename="package://robo_description/urdf/meshes/end_effector/agx_gripper/gripper_link2.stl"/>
+                <mesh filename="package://lookie_description/urdf/meshes/end_effector/agx_gripper/gripper_link2.stl"/>
             </geometry>
         </collision>
     </link>

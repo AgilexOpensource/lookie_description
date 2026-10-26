@@ -71,7 +71,7 @@ def _setup(context, *args, **kwargs):
         raise RuntimeError(f'Unknown model {model!r}, choose from {MODELS}')
 
     namespace = LaunchConfiguration('namespace').perform(context).strip()
-    pkg_path = Path(get_package_share_path('robo_description'))
+    pkg_path = Path(get_package_share_path('lookie_description'))
     urdf_path = pkg_path / 'urdf' / f'{model}.urdf'
     if not urdf_path.is_file():
         raise FileNotFoundError(f'URDF not found: {urdf_path}')

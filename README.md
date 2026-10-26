@@ -1,6 +1,6 @@
-# robo_description
+# lookie_description
 
-URDF models and RViz visualization for the Lookie series, including Neo and Trio platforms with Agx gripper and Revo2 Standard dexterous hand configurations. The ROS package name is `robo_description`.
+URDF models and RViz visualization for the Lookie series, including Neo and Trio platforms with Agx gripper and Revo2 Standard dexterous hand configurations. The ROS package name is `lookie_description`.
 
 ## Naming Standard
 
@@ -32,33 +32,33 @@ All mesh assets are in [urdf/meshes](urdf/meshes), including the chassis, head, 
 Build and source the installation environment from the root of your ROS 2 workspace:
 
 ```bash
-colcon build --packages-select robo_description
+colcon build --packages-select lookie_description
 source install/setup.bash
 
 # Trio + Revo2 Standard dexterous hand (default, both revisions are r01)
-ros2 launch robo_description display.launch.py
+ros2 launch lookie_description display.launch.py
 
 # Neo + Agx gripper
-ros2 launch robo_description display.launch.py \
+ros2 launch lookie_description display.launch.py \
   model:=lookie__pf-lookie_neo_r01__ee-agx_gripper_r01
 
 # Trio + Agx gripper
-ros2 launch robo_description display.launch.py \
+ros2 launch lookie_description display.launch.py \
   model:=lookie__pf-lookie_trio_r01__ee-agx_gripper_r01
 
 # Neo + Revo2 Standard dexterous hand
-ros2 launch robo_description display.launch.py \
+ros2 launch lookie_description display.launch.py \
   model:=lookie__pf-lookie_neo_r01__ee-revo2std_r01
 
 # Disable GUI sliders
-ros2 launch robo_description display.launch.py gui:=false
+ros2 launch lookie_description display.launch.py gui:=false
 
 # Follow joint feedback from the physical robot
-ros2 launch robo_description display.launch.py \
+ros2 launch lookie_description display.launch.py \
   follow:=true control:=false
 
 # Use a namespace (control topic: /trio/control/joint_states)
-ros2 launch robo_description display.launch.py namespace:=trio
+ros2 launch lookie_description display.launch.py namespace:=trio
 ```
 
 Launch arguments:
@@ -80,7 +80,7 @@ To adjust initial joint positions, edit the `zeros` mapping in the corresponding
 Append `_collision` to the configuration stem in `model`, for example:
 
 ```bash
-ros2 launch robo_description display.launch.py \
+ros2 launch lookie_description display.launch.py \
   model:=lookie__pf-lookie_trio_r01__ee-revo2std_r01_collision
 ```
 

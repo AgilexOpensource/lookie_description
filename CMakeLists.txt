@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.5)
-project(robo_description)
+project(lookie_description)
 
 find_package(ament_cmake REQUIRED)
 
