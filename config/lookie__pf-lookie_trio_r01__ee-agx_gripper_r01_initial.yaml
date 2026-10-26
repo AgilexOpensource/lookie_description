@@ -1,4 +1,4 @@
-# Home pose for RViz / joint_state_publisher (aligned with ik_control robo_high initial_q)
+# Home pose for RViz / joint_state_publisher (Lookie Trio r01, Agx gripper r01)
 zeros:
   torso_joint1: -1.04719
   torso_joint2: 1.74533

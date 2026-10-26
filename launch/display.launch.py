@@ -1,4 +1,4 @@
-"""RViz visualization for ROBO high/low models."""
+"""RViz visualization for Lookie Neo/Trio models."""
 
 import tempfile
 import xml.etree.ElementTree as ET
@@ -14,26 +14,18 @@ from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
 MODELS = (
-    'robo_high_with_agx_gripper',
-    'robo_high_with_agx_gripper_collision',
-    'robo_low_with_agx_gripper',
-    'robo_low_with_agx_gripper_collision',
-    'robo_high_with_revo2_hand',
-    'robo_high_with_revo2_hand_collision',
-    'robo_low_with_revo2_hand',
-    'robo_low_with_revo2_hand_collision',
+    'lookie__pf-lookie_trio_r01__ee-agx_gripper_r01',
+    'lookie__pf-lookie_trio_r01__ee-agx_gripper_r01_collision',
+    'lookie__pf-lookie_neo_r01__ee-agx_gripper_r01',
+    'lookie__pf-lookie_neo_r01__ee-agx_gripper_r01_collision',
+    'lookie__pf-lookie_trio_r01__ee-revo2std_r01',
+    'lookie__pf-lookie_trio_r01__ee-revo2std_r01_collision',
+    'lookie__pf-lookie_neo_r01__ee-revo2std_r01',
+    'lookie__pf-lookie_neo_r01__ee-revo2std_r01_collision',
 )
 
-# model stem → config/<name>_initial.yaml basename without suffix
 INITIAL_CONFIG = {
-    'robo_high_with_agx_gripper': 'robo_high_with_agx_gripper',
-    'robo_high_with_agx_gripper_collision': 'robo_high_with_agx_gripper',
-    'robo_low_with_agx_gripper': 'robo_low_with_agx_gripper',
-    'robo_low_with_agx_gripper_collision': 'robo_low_with_agx_gripper',
-    'robo_high_with_revo2_hand': 'robo_high_with_revo2_hand',
-    'robo_high_with_revo2_hand_collision': 'robo_high_with_revo2_hand',
-    'robo_low_with_revo2_hand': 'robo_low_with_revo2_hand',
-    'robo_low_with_revo2_hand_collision': 'robo_low_with_revo2_hand',
+    model: model.removesuffix('_collision') for model in MODELS
 }
 
 
@@ -163,7 +155,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'model',
-            default_value='robo_high_with_agx_gripper',
+            default_value='lookie__pf-lookie_trio_r01__ee-revo2std_r01',
             choices=list(MODELS),
             description='URDF variant under urdf/<model>.urdf.',
         ),

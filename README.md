@@ -1,87 +1,91 @@
 # robo_description
 
-Full-body URDF models and RViz visualization for ROBO robots, with high/low configurations and different end effectors.
+Lookie 系列整机 URDF 模型与 RViz 可视化，包含 Neo、Trio 平台及 Agx 夹爪、Revo2 Standard 灵巧手配置。ROS 包名为 `robo_description`。
 
-| Model | URDF | Initial joint positions |
-|------|------|----------|
-| High + Agx gripper | `urdf/robo_high_with_agx_gripper.urdf` | `config/robo_high_with_agx_gripper_initial.yaml` |
-| Low + Agx gripper | `urdf/robo_low_with_agx_gripper.urdf` | `config/robo_low_with_agx_gripper_initial.yaml` |
-| High + Revo2 hand | `urdf/robo_high_with_revo2_hand.urdf` | `config/robo_high_with_revo2_hand_initial.yaml` |
-| Low + Revo2 hand | `urdf/robo_low_with_revo2_hand.urdf` | `config/robo_low_with_revo2_hand_initial.yaml` |
+## 命名标准
 
-All mesh assets are stored in `urdf/meshes/`.
+正式配置使用系列、平台（`pf`）、末端执行器（`ee`）三个字段，首次登记的平台和末端修订均从 `r01` 开始：
 
-```
-meshes/
-├── chassis/
-├── head/
-├── nero/
-├── torsor/
-├── end_effector/
-│   ├── flange.dae
-│   ├── flange.stl
-│   ├── agx_gripper/
-│   └── revo2/
-│       ├── left_hand/
-│       └── right_hand/
-└── sensors/
-    ├── D405/
-    ├── fisheye/
-    └── mid360s/
+```text
+lookie__pf-<平台型号>_r<修订号>__ee-<末端型号>_r<修订号>
 ```
 
-## Visualization
+字段间用双下划线 `__`，字段标签与值之间用连字符 `-`。普通模型使用 `.urdf`，碰撞展示版使用 `_collision.urdf`，初始关节配置使用 `_initial.yaml`。硬件修订不会自动升级，启动项始终指向确定的配置。
+
+完整命名规则见 [补充说明文件名结构.md](补充说明文件名结构.md)。修订记录单独维护于 [CHANGELOG.md](CHANGELOG.md)。
+
+## 模型配置
+
+四种配置各提供普通版和碰撞版，共 8 个 URDF：
+
+- **Trio + Revo2 Standard 灵巧手（默认）**：平台 `lookie_trio_r01`，末端 `revo2std_r01`。模型：[urdf/lookie__pf-lookie_trio_r01__ee-revo2std_r01.urdf](urdf/lookie__pf-lookie_trio_r01__ee-revo2std_r01.urdf)；初始配置：[config/lookie__pf-lookie_trio_r01__ee-revo2std_r01_initial.yaml](config/lookie__pf-lookie_trio_r01__ee-revo2std_r01_initial.yaml)。
+- **Neo + Agx 夹爪**：平台 `lookie_neo_r01`，末端 `agx_gripper_r01`。模型：[urdf/lookie__pf-lookie_neo_r01__ee-agx_gripper_r01.urdf](urdf/lookie__pf-lookie_neo_r01__ee-agx_gripper_r01.urdf)；初始配置：[config/lookie__pf-lookie_neo_r01__ee-agx_gripper_r01_initial.yaml](config/lookie__pf-lookie_neo_r01__ee-agx_gripper_r01_initial.yaml)。
+- **Trio + Agx 夹爪**：平台 `lookie_trio_r01`，末端 `agx_gripper_r01`。模型：[urdf/lookie__pf-lookie_trio_r01__ee-agx_gripper_r01.urdf](urdf/lookie__pf-lookie_trio_r01__ee-agx_gripper_r01.urdf)；初始配置：[config/lookie__pf-lookie_trio_r01__ee-agx_gripper_r01_initial.yaml](config/lookie__pf-lookie_trio_r01__ee-agx_gripper_r01_initial.yaml)。
+- **Neo + Revo2 Standard 灵巧手**：平台 `lookie_neo_r01`，末端 `revo2std_r01`。模型：[urdf/lookie__pf-lookie_neo_r01__ee-revo2std_r01.urdf](urdf/lookie__pf-lookie_neo_r01__ee-revo2std_r01.urdf)；初始配置：[config/lookie__pf-lookie_neo_r01__ee-revo2std_r01_initial.yaml](config/lookie__pf-lookie_neo_r01__ee-revo2std_r01_initial.yaml)。
+
+Neo + 夹爪和 Trio + 灵巧手为初始装配定义。实际硬件装配应以官方验证及发布的完整组合为准。
+
+所有 mesh 资源位于 [urdf/meshes](urdf/meshes)，包括底盘、头部、机械臂、躯干、末端执行器和传感器。
+
+## 可视化
+
+在 ROS 2 工作区根目录构建并加载安装环境：
 
 ```bash
 colcon build --packages-select robo_description
 source install/setup.bash
 
-# High + Agx gripper (default)
+# Trio + Revo2 Standard 灵巧手（默认，平台和末端均为 r01）
 ros2 launch robo_description display.launch.py
 
-# Low + Agx gripper
-ros2 launch robo_description display.launch.py model:=robo_low_with_agx_gripper
+# Neo + Agx 夹爪
+ros2 launch robo_description display.launch.py \
+  model:=lookie__pf-lookie_neo_r01__ee-agx_gripper_r01
 
-# High + Revo2 hand
-ros2 launch robo_description display.launch.py model:=robo_high_with_revo2_hand
+# Trio + Agx 夹爪
+ros2 launch robo_description display.launch.py \
+  model:=lookie__pf-lookie_trio_r01__ee-agx_gripper_r01
 
-# Disable GUI sliders
+# Neo + Revo2 Standard 灵巧手
+ros2 launch robo_description display.launch.py \
+  model:=lookie__pf-lookie_neo_r01__ee-revo2std_r01
+
+# 关闭 GUI 滑块
 ros2 launch robo_description display.launch.py gui:=false
 
-# Follow joint feedback from the physical robot
+# 跟随实体机器人的关节反馈
 ros2 launch robo_description display.launch.py \
   follow:=true control:=false
 
-# Namespace with GUI sliders (topic resolves to /high/control/joint_states)
-ros2 launch robo_description display.launch.py namespace:=high
+# 使用命名空间（控制话题为 /trio/control/joint_states）
+ros2 launch robo_description display.launch.py namespace:=trio
 ```
 
-Launch arguments:
+启动参数：
 
-| Argument | Default | Description |
-|------|------|------|
-| `namespace` | Empty | Namespace for nodes and topics; automatically sets the TF `frame_prefix` and RViz Fixed Frame |
-| `model` | `robo_high_with_agx_gripper` | Four base models and their `_collision` variants, for eight models in total |
-| `gui` | `true` | Enable GUI sliders when `control:=true` |
-| `follow` | `false` | When `true`, `robot_state_publisher` subscribes to `feedback_topic` |
-| `control` | `true` | When `true`, start `joint_state_publisher` and publish to `control_topic` |
-| `control_topic` | `control/joint_states` | Control topic relative to the namespace |
-| `feedback_topic` | `feedback/joint_states` | Feedback topic relative to the namespace |
+- `namespace`：默认空，为节点和话题设置命名空间，并自动调整 TF 的 `frame_prefix` 及 RViz Fixed Frame。
+- `model`：默认 `lookie__pf-lookie_trio_r01__ee-revo2std_r01`，仅接受上述四种配置主体及其 `_collision` 变体，不包含扩展名。
+- `gui`：默认 `true`，在 `control:=true` 时启用关节 GUI 滑块。
+- `follow`：默认 `false`，为 `true` 时 `robot_state_publisher` 订阅 `feedback_topic`。
+- `control`：默认 `true`，启动 `joint_state_publisher` 并向 `control_topic` 发布关节状态。
+- `control_topic`：默认 `control/joint_states`，相对于命名空间的控制话题。
+- `feedback_topic`：默认 `feedback/joint_states`，相对于命名空间的反馈话题。
 
-With `namespace:=high`, the default control and feedback topics resolve to `/high/control/joint_states` and `/high/feedback/joint_states`, respectively. The RViz Fixed Frame is `high/chassis_base_link` for all models.
+使用 `namespace:=trio` 时，默认话题为 `/trio/control/joint_states` 和 `/trio/feedback/joint_states`，RViz Fixed Frame 为 `trio/chassis_base_link`。命名空间可自定义，不是型号选择参数。
 
-To change the initial joint positions, edit the `zeros` mapping in the corresponding `config/*_initial.yaml` file.
+调整初始关节位置时，修改对应初始配置的 `zeros` 映射。普通版和碰撞版共享同一配置主体的初始值。
 
-## Collision Models
+## 碰撞模型
 
-All four base models include a `_collision.urdf` variant. Append `_collision` to the `model` argument when launching, for example:
+在 `model` 的配置主体后添加 `_collision`，例如：
 
 ```bash
-ros2 launch robo_description display.launch.py model:=robo_high_with_agx_gripper_collision
+ros2 launch robo_description display.launch.py \
+  model:=lookie__pf-lookie_trio_r01__ee-revo2std_r01_collision
 ```
 
-Select a `_collision` model to view its collision geometry.
+碰撞展示版加载 [rviz/display_collision.rviz](rviz/display_collision.rviz)，普通版加载 [rviz/display.rviz](rviz/display.rviz)。普通 URDF 没有 `_collision` 后缀不表示其不含碰撞几何。
 
-## License
+## 许可证
 
-This project is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for the copyright notice.
+本工程采用 [Apache License 2.0](LICENSE)，版权说明见 [NOTICE](NOTICE)。

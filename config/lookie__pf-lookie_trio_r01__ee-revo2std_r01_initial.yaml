@@ -1,4 +1,4 @@
-# Home pose for RViz / joint_state_publisher (robo_high with Revo2 hands)
+# Home pose for RViz / joint_state_publisher (Lookie Trio r01, Revo2 Standard r01)
 zeros:
   torso_joint1: -1.04719
   torso_joint2: 1.74533
