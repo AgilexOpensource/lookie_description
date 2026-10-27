@@ -49,9 +49,13 @@ def _rviz_config_path_with_ns(template_path: str, ns: str, root_frame: str = 'wo
     return tmp.name
 
 
-def _load_initial_zeros(model: str, pkg_path: Path) -> dict:
-    initial_key = INITIAL_CONFIG[model]
-    path = pkg_path / 'config' / f'{initial_key}_initial.yaml'
+def _load_initial_zeros(model: str, pkg_path: Path, initial: str = '') -> dict:
+    if initial:
+        path = Path(initial)
+        if not path.is_absolute():
+            raise ValueError(f'initial must be an absolute path, got {initial!r}')
+    else:
+        path = pkg_path / 'config' / f'{INITIAL_CONFIG[model]}_initial.yaml'
     if not path.is_file():
         raise FileNotFoundError(f'initial positions file not found: {path}')
     data = yaml.safe_load(path.read_text(encoding='utf-8'))
@@ -121,7 +125,8 @@ def _setup(context, *args, **kwargs):
     if control:
         jsp_params = {
             'use_sim_time': False,
-            'zeros': _load_initial_zeros(model, pkg_path),
+            'zeros': _load_initial_zeros(
+                model, pkg_path, LaunchConfiguration('initial').perform(context).strip()),
         }
         nodes[:0] = [
             Node(
@@ -186,6 +191,12 @@ def generate_launch_description():
             'feedback_topic',
             default_value='feedback/joint_states',
             description='Feedback topic (relative to namespace), used when follow:=true.',
+        ),
+        DeclareLaunchArgument(
+            'initial',
+            default_value='',
+            description='Absolute initial YAML path ("zeros" mapping); empty selects '
+                        'config/<model>_initial.yaml.',
         ),
         OpaqueFunction(function=_setup),
     ])

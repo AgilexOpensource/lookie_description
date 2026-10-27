@@ -70,6 +70,9 @@ Launch arguments:
 - `control`: defaults to `true`. Starts `joint_state_publisher` and publishes joint states to `control_topic`.
 - `control_topic`: defaults to `control/joint_states`, relative to the namespace.
 - `feedback_topic`: defaults to `feedback/joint_states`, relative to the namespace.
+- `initial`: empty by default. Absolute path to an initial YAML with a `zeros` mapping; empty selects `config/<model>_initial.yaml`.
+
+With `control:=true`, sliders start at the `initial` pose and publish immediately. On a physical robot this commands every joint to that pose as soon as the driver accepts commands.
 
 With `namespace:=trio`, the default topics are `/trio/control/joint_states` and `/trio/feedback/joint_states`, and the RViz Fixed Frame is `trio/chassis_base_link`. The namespace is customizable and does not select the model.
 
