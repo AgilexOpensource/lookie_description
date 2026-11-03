@@ -1,8 +1,8 @@
 # Home pose for RViz / joint_state_publisher (Lookie Trio r01, Revo2 Standard r01)
 zeros:
-  torso_joint1: -1.04719
-  torso_joint2: 1.74533
-  torso_joint3: -0.69813
+  torso_joint1: -0.688
+  torso_joint2: 1.219
+  torso_joint3: -0.531
   torso_joint4: 0.0
   head_joint1: 0.0
   head_joint2: 0.0

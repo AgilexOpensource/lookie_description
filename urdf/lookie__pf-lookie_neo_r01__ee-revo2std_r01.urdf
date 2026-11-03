@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 
-<robot name="lookie">
+<robot name="lookie_neo">
 
     <!-- ===== Chassis ===== -->
     <!-- Wheel bottoms: ~0.035 m below chassis_base_link; initial z for ground at z=0: ~0.035 m. -->
