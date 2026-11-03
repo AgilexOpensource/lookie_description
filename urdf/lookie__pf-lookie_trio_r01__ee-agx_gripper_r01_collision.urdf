@@ -3,7 +3,7 @@
 <robot name="lookie_trio">
 
     <!-- ===== Chassis ===== -->
-    <!-- Wheel bottoms: ~0.198 m below chassis_base_link; initial z for ground at z=0: ~0.198 m. -->
+    <!-- Wheel bottoms: ~0.19795 m below chassis_base_link; initial z for ground at z=0: ~0.19795 m. -->
     <link name="chassis_base_link">
         <inertial>
             <origin xyz="-0.05184 -0.00066 -0.06318" rpy="0 0 0" />
