@@ -2,6 +2,12 @@
 
 This document records releases of `lookie_description`. See [README.md](README.md) for usage and [URDF_Filename_Structure.md](URDF_Filename_Structure.md) for naming rules.
 
+## Unreleased
+
+### Added
+
+- `chest_link` reference frame with a red marker sphere in all URDFs, attached by the fixed joint `chest_fixed` to `torso_link4` (Trio, +0.108 m Z) or `torso_link2` (Neo).
+
 ## 0.1.0 - 2026-10-26
 
 ### Initial Release

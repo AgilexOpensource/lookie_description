@@ -290,6 +290,24 @@
         <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="90.0" velocity="3.0" />
     </joint>
 
+    <link name="chest_link">
+        <visual name="chest_marker">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <sphere radius="0.015" />
+            </geometry>
+            <material name="chest_marker_red">
+                <color rgba="1.0 0.1 0.1 1.0" />
+            </material>
+        </visual>
+    </link>
+
+    <joint name="chest_fixed" type="fixed">
+        <parent link="torso_link4" />
+        <child link="chest_link" />
+        <origin xyz="0.0 0.0 0.108" rpy="0.0 0.0 0.0" />
+    </joint>
+
     <!-- ===== Head ===== -->
     <link name="head_base_link">
         <inertial>
