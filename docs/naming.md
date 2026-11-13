@@ -236,4 +236,6 @@ When the arm and end effector form one module that cannot be selected separately
 - The shipment batches from which a revision applies.
 - The configuration status (released or retired), old-name mappings and naming rule version changes.
 
+These entry requirements apply from the first release after 0.1.0. The 0.1.0 entries are a release overview and do not record batches or combination members.
+
 A filename identifies a configuration but does not guarantee compatibility with any other. Parsers identify configurations by field label and reject unknown fields that may affect hardware selection instead of ignoring them or falling back to a default. A program that rejects a newer configuration is behaving correctly. An old name never points to newer hardware.
