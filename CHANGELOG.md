@@ -1,6 +1,6 @@
 # Changelog
 
-This document records releases of `lookie_description`. See [README.md](README.md) for usage and [URDF_Filename_Structure.md](URDF_Filename_Structure.md) for naming rules.
+This document records releases of `lookie_description`. See [README.md](README.md) for usage and [docs/naming.md](docs/naming.md) for naming rules.
 
 ## Unreleased
 

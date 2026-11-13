@@ -1,96 +1,92 @@
 # lookie_description
 
-URDF models and RViz visualization for the Lookie series, including Neo and Trio platforms with Agx gripper and Revo2 Standard dexterous hand configurations. The ROS package name is `lookie_description`.
+[中文](README.zh-CN.md)
 
-## Naming Standard
+URDF models, meshes and RViz visualization for the Lookie Trio and Neo robots, for developers who need the robot description in ROS 2.
 
-Official configurations use three fields: series, platform (`pf`), and end effector (`ee`). Platform and end-effector revisions start at `r01` when first registered:
+## Requirements
 
-```text
-lookie__pf-<platform_model>_r<revision>__ee-<end_effector_model>_r<revision>
-```
+Tested on Ubuntu 22.04 with ROS 2 Humble.
 
-Fields are separated by double underscores `__`, and each field label is separated from its value by a hyphen `-`. Regular models use `.urdf`, collision visualization variants use `_collision.urdf`, and initial joint configurations use `_initial.yaml`. Hardware revisions are not upgraded automatically; launch options always select a specific configuration.
-
-See [URDF_Filename_Structure.md](URDF_Filename_Structure.md) for the complete naming rules. Revision history is maintained separately in [CHANGELOG.md](CHANGELOG.md).
-
-## Model Configurations
-
-Each of the four configurations provides a regular model and a collision variant, for a total of 8 URDF files:
-
-- **Trio + Revo2 Standard dexterous hand (default)**: platform `lookie_trio_r01`, end effector `revo2std_r01`. Model: [urdf/lookie__pf-lookie_trio_r01__ee-revo2std_r01.urdf](urdf/lookie__pf-lookie_trio_r01__ee-revo2std_r01.urdf); initial configuration: [config/lookie__pf-lookie_trio_r01__ee-revo2std_r01_initial.yaml](config/lookie__pf-lookie_trio_r01__ee-revo2std_r01_initial.yaml).
-- **Neo + Agx gripper**: platform `lookie_neo_r01`, end effector `agx_gripper_r01`. Model: [urdf/lookie__pf-lookie_neo_r01__ee-agx_gripper_r01.urdf](urdf/lookie__pf-lookie_neo_r01__ee-agx_gripper_r01.urdf); initial configuration: [config/lookie__pf-lookie_neo_r01__ee-agx_gripper_r01_initial.yaml](config/lookie__pf-lookie_neo_r01__ee-agx_gripper_r01_initial.yaml).
-- **Trio + Agx gripper**: platform `lookie_trio_r01`, end effector `agx_gripper_r01`. Model: [urdf/lookie__pf-lookie_trio_r01__ee-agx_gripper_r01.urdf](urdf/lookie__pf-lookie_trio_r01__ee-agx_gripper_r01.urdf); initial configuration: [config/lookie__pf-lookie_trio_r01__ee-agx_gripper_r01_initial.yaml](config/lookie__pf-lookie_trio_r01__ee-agx_gripper_r01_initial.yaml).
-- **Neo + Revo2 Standard dexterous hand**: platform `lookie_neo_r01`, end effector `revo2std_r01`. Model: [urdf/lookie__pf-lookie_neo_r01__ee-revo2std_r01.urdf](urdf/lookie__pf-lookie_neo_r01__ee-revo2std_r01.urdf); initial configuration: [config/lookie__pf-lookie_neo_r01__ee-revo2std_r01_initial.yaml](config/lookie__pf-lookie_neo_r01__ee-revo2std_r01_initial.yaml).
-
-Neo + gripper and Trio + dexterous hand define the initial assemblies. Actual hardware assemblies must conform to complete combinations officially verified and released.
-
-All mesh assets are in [urdf/meshes](urdf/meshes), including the chassis, head, arms, torso, end effectors, and sensors.
-
-## Visualization
-
-Build and source the installation environment from the root of your ROS 2 workspace:
+## Install
 
 ```bash
+mkdir -p ~/lookie_ws/src && cd ~/lookie_ws/src
+git clone https://github.com/AgilexOpensource/lookie_description.git
+cd ~/lookie_ws
+source /opt/ros/humble/setup.bash
+rosdep install --from-paths src --ignore-src -y
 colcon build --packages-select lookie_description
 source install/setup.bash
+```
 
-# Trio + Revo2 Standard dexterous hand (default, both revisions are r01)
+## Usage
+
+Show the default model (Trio with Revo2 Standard hand) in RViz with joint sliders:
+
+```bash
 ros2 launch lookie_description display.launch.py
+```
 
-# Neo + Agx gripper
+More examples:
+
+```bash
+# Neo with Agx gripper
 ros2 launch lookie_description display.launch.py \
   model:=lookie__pf-lookie_neo_r01__ee-agx_gripper_r01
 
-# Trio + Agx gripper
+# Collision geometry, loads rviz/display_collision.rviz
 ros2 launch lookie_description display.launch.py \
-  model:=lookie__pf-lookie_trio_r01__ee-agx_gripper_r01
+  model:=lookie__pf-lookie_trio_r01__ee-revo2std_r01_collision
 
-# Neo + Revo2 Standard dexterous hand
-ros2 launch lookie_description display.launch.py \
-  model:=lookie__pf-lookie_neo_r01__ee-revo2std_r01
+# Follow joint feedback from a running robot, no sliders
+ros2 launch lookie_description display.launch.py follow:=true control:=false
 
-# Disable GUI sliders
-ros2 launch lookie_description display.launch.py gui:=false
-
-# Follow joint feedback from the physical robot
-ros2 launch lookie_description display.launch.py \
-  follow:=true control:=false
-
-# Use a namespace (control topic: /trio/control/joint_states)
+# Namespace: topics /trio/control/joint_states, Fixed Frame trio/base_footprint
 ros2 launch lookie_description display.launch.py namespace:=trio
 ```
 
-Launch arguments:
+### Launch arguments
 
-- `namespace`: empty by default. Sets the namespace for nodes and topics, and automatically adjusts the TF `frame_prefix` and RViz Fixed Frame.
-- `model`: defaults to `lookie__pf-lookie_trio_r01__ee-revo2std_r01`. Accepts only the four configuration stems above and their `_collision` variants, without a file extension.
-- `gui`: defaults to `true`. Enables joint GUI sliders when `control:=true`.
-- `follow`: defaults to `false`. When `true`, `robot_state_publisher` subscribes to `feedback_topic`.
-- `control`: defaults to `true`. Starts `joint_state_publisher` and publishes joint states to `control_topic`.
-- `control_topic`: defaults to `control/joint_states`, relative to the namespace.
-- `feedback_topic`: defaults to `feedback/joint_states`, relative to the namespace.
-- `fixed_frame`: defaults to `base_footprint`. RViz Fixed Frame without the namespace, e.g. `odom`.
-- `rviz`: defaults to `true`. `false` skips RViz; `robot_state_publisher` still runs.
-- `initial`: empty by default. Absolute path to an initial YAML with a `zeros` mapping; empty selects `config/<model>_initial.yaml`.
+| Argument | Default | Description |
+| --- | --- | --- |
+| `model` | `lookie__pf-lookie_trio_r01__ee-revo2std_r01` | Stem of any `urdf/<model>.urdf` |
+| `namespace` | empty | Namespace for nodes, topics and TF `frame_prefix` |
+| `gui` | `true` | Use `joint_state_publisher_gui` sliders when `control:=true` |
+| `control` | `true` | Start a joint state publisher on `control_topic` |
+| `follow` | `false` | `robot_state_publisher` reads `feedback_topic` instead of `control_topic` |
+| `control_topic` | `control/joint_states` | Published joint states, relative to the namespace |
+| `feedback_topic` | `feedback/joint_states` | Joint feedback used with `follow:=true` |
+| `initial` | empty | Absolute path to an initial YAML; empty uses `config/<model>_initial.yaml` |
+| `fixed_frame` | `base_footprint` | RViz Fixed Frame without the namespace, e.g. `odom` |
+| `rviz` | `true` | Start RViz; `robot_state_publisher` runs either way |
 
-With `control:=true`, sliders start at the `initial` pose and publish immediately. On a physical robot this commands every joint to that pose as soon as the driver accepts commands.
+- `model` names are read from the package's installed `urdf/` directory, so every `urdf/*.urdf` file is a valid choice. Unknown names are rejected.
+- A model ending in `_collision` uses the initial configuration of the model without the suffix, and the RViz config [rviz/display_collision.rviz](rviz/display_collision.rviz) instead of [rviz/display.rviz](rviz/display.rviz).
+- The initial YAML holds a top-level `zeros` mapping of joint name to position; joints not in the URDF are ignored. Sliders start at this pose.
+- With `namespace`, the RViz Fixed Frame becomes `<namespace>/<fixed_frame>`. The namespace does not select the model.
 
-With `namespace:=trio`, the default topics are `/trio/control/joint_states` and `/trio/feedback/joint_states`, and the RViz Fixed Frame is `trio/base_footprint`. The namespace is customizable and does not select the model.
+> **Safety:** With `control:=true`, the sliders publish the initial pose on `control_topic` immediately. If a robot driver listens on that topic, every joint moves to that pose as soon as the driver accepts commands. Use `control:=false` to only visualize a running robot.
 
-To adjust initial joint positions, edit the `zeros` mapping in the corresponding initial configuration. Regular and collision variants share initial values for the same configuration stem.
+## Models and naming
 
-## Collision Models
+| Model | Platform | End effector |
+| --- | --- | --- |
+| `lookie__pf-lookie_trio_r01__ee-revo2std_r01` | Trio r01 | Revo2 Standard hand r01 |
+| `lookie__pf-lookie_trio_r01__ee-agx_gripper_r01` | Trio r01 | Agx gripper r01 |
+| `lookie__pf-lookie_neo_r01__ee-agx_gripper_r01` | Neo r01 | Agx gripper r01 |
+| `lookie__pf-lookie_neo_r01__ee-revo2std_r01` | Neo r01 | Revo2 Standard hand r01 |
 
-Append `_collision` to the configuration stem in `model`, for example:
+Each model has three companion files:
 
-```bash
-ros2 launch lookie_description display.launch.py \
-  model:=lookie__pf-lookie_trio_r01__ee-revo2std_r01_collision
+```text
+urdf/<model>.urdf
+urdf/<model>_collision.urdf
+config/<model>_initial.yaml
 ```
 
-Collision visualization variants load [rviz/display_collision.rviz](rviz/display_collision.rviz); regular variants load [rviz/display.rviz](rviz/display.rviz). The absence of the `_collision` suffix does not mean that a regular URDF contains no collision geometry.
+Names follow `lookie__pf-<platform>_r<revision>__ee-<end_effector>_r<revision>`. To add a model, add these three files and rebuild the package; `display.launch.py` picks it up without code changes. See [docs/naming.md](docs/naming.md) for the full naming and revision rules and [CHANGELOG.md](CHANGELOG.md) for release notes. Meshes are in [urdf/meshes](urdf/meshes).
 
 ## License
 
-This project is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for copyright notices.
+Apache-2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE).

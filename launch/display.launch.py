@@ -13,16 +13,7 @@ from launch.conditions import IfCondition, UnlessCondition
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
-MODELS = (
-    'lookie__pf-lookie_trio_r01__ee-agx_gripper_r01',
-    'lookie__pf-lookie_trio_r01__ee-agx_gripper_r01_collision',
-    'lookie__pf-lookie_neo_r01__ee-agx_gripper_r01',
-    'lookie__pf-lookie_neo_r01__ee-agx_gripper_r01_collision',
-    'lookie__pf-lookie_trio_r01__ee-revo2std_r01',
-    'lookie__pf-lookie_trio_r01__ee-revo2std_r01_collision',
-    'lookie__pf-lookie_neo_r01__ee-revo2std_r01',
-    'lookie__pf-lookie_neo_r01__ee-revo2std_r01_collision',
-)
+MODELS = tuple(sorted(p.stem for p in (get_package_share_path('lookie_description') / 'urdf').glob('*.urdf')))
 
 INITIAL_CONFIG = {
     model: model.removesuffix('_collision') for model in MODELS
