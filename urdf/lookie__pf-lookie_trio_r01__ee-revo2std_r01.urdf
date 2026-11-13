@@ -3,7 +3,15 @@
 <robot name="lookie_trio">
 
     <!-- ===== Chassis ===== -->
-    <!-- Wheel bottoms: ~0.19795 m below chassis_base_link; initial z for ground at z=0: ~0.19795 m. -->
+    <!-- base_footprint: ground point under chassis_base_link (wheel bottoms 0.19795 m below), REP-105. -->
+    <link name="base_footprint" />
+
+    <joint name="base_footprint_joint" type="fixed">
+        <origin xyz="0 0 0.19795" rpy="0 0 0" />
+        <parent link="base_footprint" />
+        <child link="chassis_base_link" />
+    </joint>
+
     <link name="chassis_base_link">
         <inertial>
         <origin xyz="-0.05184 -0.00066 -0.06318" rpy="0 0 0" />

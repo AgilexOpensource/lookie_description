@@ -99,7 +99,9 @@ def _setup(context, *args, **kwargs):
 
     rviz_name = 'display_collision.rviz' if model.endswith('_collision') else 'display.rviz'
     rviz_template = str(pkg_path / 'rviz' / rviz_name)
-    root_frame = 'chassis_base_link'
+    root_frame = LaunchConfiguration('fixed_frame').perform(context).strip().strip('/')
+    if not root_frame:
+        raise ValueError('fixed_frame must not be empty')
     rviz_cfg = _rviz_config_path_with_ns(rviz_template, namespace, root_frame)
 
     nodes = [
@@ -115,6 +117,7 @@ def _setup(context, *args, **kwargs):
             package='rviz2',
             executable='rviz2',
             name='rviz2',
+            condition=IfCondition(LaunchConfiguration('rviz')),
             namespace=namespace,
             output='screen',
             arguments=['-d', rviz_cfg],
@@ -197,6 +200,17 @@ def generate_launch_description():
             default_value='',
             description='Absolute initial YAML path ("zeros" mapping); empty selects '
                         'config/<model>_initial.yaml.',
+        ),
+        DeclareLaunchArgument(
+            'fixed_frame',
+            default_value='base_footprint',
+            description='RViz Fixed Frame without the namespace prefix, e.g. odom.',
+        ),
+        DeclareLaunchArgument(
+            'rviz',
+            default_value='true',
+            choices=['true', 'false'],
+            description='Start RViz; robot_state_publisher runs either way.',
         ),
         OpaqueFunction(function=_setup),
     ])
