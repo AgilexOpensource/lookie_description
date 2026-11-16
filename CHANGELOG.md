@@ -1,5 +1,7 @@
 # Changelog
 
+[中文](CHANGELOG.zh-CN.md)
+
 This document records releases of `lookie_description`. See [README.md](README.md) for usage and [docs/naming.md](docs/naming.md) for naming rules.
 
 ## Unreleased

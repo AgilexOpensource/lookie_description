@@ -1,0 +1,24 @@
+# 更新日志
+
+[English](CHANGELOG.md)
+
+本文档记录 `lookie_description` 的版本发布。用法见 [README.zh-CN.md](README.zh-CN.md)，命名规则见 [docs/naming.zh-CN.md](docs/naming.zh-CN.md)。
+
+## 未发布
+
+### 新增
+
+- 所有 URDF 增加根连杆 `base_footprint`（REP-105），即 `chassis_base_link` 正下方的地面点，通过固定关节 `base_footprint_joint` 连接（Trio Z 向 +0.19795 m，Neo Z 向 +0.035 m）。
+- `display.launch.py` 增加参数 `fixed_frame`（默认 `base_footprint`）和 `rviz`（默认 `true`）。
+- 所有 URDF 增加参考坐标系 `chest_link`，带红色标记球，通过固定关节 `chest_fixed` 连接到 `torso_link4`（Trio，Z 向 +0.108 m）或 `torso_link2`（Neo）。
+
+## 0.1.0 - 2026-10-26
+
+### 首次发布
+
+- 面向 Lookie Neo 与 Trio 平台的 ROS 2 描述包，包含 Agx 夹爪和 Revo2 标准版灵巧手两种末端配置。
+- 八个 URDF 文件，覆盖四种机型配置，每种配置有常规和碰撞可视化两个版本；另有四份共用的初始关节配置和网格资源。
+- 配置文件名标明系列、平台（`pf`）和末端执行器（`ee`），平台与末端执行器的初始硬件修订为 `r01`。
+- 通过 `display.launch.py` 在 RViz 中可视化，默认机型为 Trio + Revo2 标准版灵巧手：`lookie__pf-lookie_trio_r01__ee-revo2std_r01`。
+- 启动选项支持选择机型、命名空间、关节 GUI 控制、真机反馈，以及可配置的控制和反馈话题。
+- 英文使用文档，以及中英双语的 URDF 文件名规范。
