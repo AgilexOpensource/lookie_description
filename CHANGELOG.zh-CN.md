@@ -6,6 +6,10 @@
 
 ## 未发布
 
+### 变更
+
+- Trio `torso_joint3` 上限由 1.75 rad 改为 1.57 rad，与驱动限位一致。
+
 ### 新增
 
 - 所有 URDF 增加根连杆 `base_footprint`（REP-105），即 `chassis_base_link` 正下方的地面点，通过固定关节 `base_footprint_joint` 连接（Trio Z 向 +0.19795 m，Neo Z 向 +0.035 m）。

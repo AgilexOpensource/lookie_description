@@ -267,7 +267,7 @@
         <parent link="torso_link2" />
         <child link="torso_link3" />
         <axis xyz="0.0 0.0 1" />
-        <limit lower="-1.5" upper="1.75" effort="150.0" velocity="3.0" />
+        <limit lower="-1.5" upper="1.57" effort="150.0" velocity="3.0" />
     </joint>
 
     <link name="torso_link4">
