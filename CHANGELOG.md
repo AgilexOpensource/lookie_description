@@ -8,8 +8,6 @@ This document records releases of `lookie_description`. See [README.md](README.m
 
 ### Changed
 
-- Trio `torso_joint3` upper limit lowered from 1.75 to 1.57 rad to match the driver limit.
-
 ### Added
 
 - `base_footprint` root link in all URDFs (REP-105), the ground point under `chassis_base_link`, attached by the fixed joint `base_footprint_joint` (Trio +0.19795 m Z, Neo +0.035 m Z).

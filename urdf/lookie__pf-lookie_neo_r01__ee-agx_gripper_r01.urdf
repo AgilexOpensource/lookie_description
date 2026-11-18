@@ -805,7 +805,7 @@
     </link>
 
     <joint name="l_gripper_base_joint" type="fixed">
-        <origin xyz="0 0 0.006" rpy="0 0 0"/>
+        <origin xyz="0 0 0.006" rpy="0 0 3.1415926535897931"/>
         <parent link="l_flange"/>
         <child link="l_gripper_base_link"/>
     </joint>
@@ -1159,7 +1159,7 @@
     </link>
 
     <joint name="r_gripper_base_joint" type="fixed">
-        <origin xyz="0 0 0.006" rpy="0 0 0"/>
+        <origin xyz="0 0 0.006" rpy="0 0 3.1415926535897931"/>
         <parent link="r_flange"/>
         <child link="r_gripper_base_link"/>
     </joint>
