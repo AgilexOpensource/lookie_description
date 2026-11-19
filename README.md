@@ -20,6 +20,32 @@ colcon build --packages-select lookie_description
 source install/setup.bash
 ```
 
+## GLB meshes
+
+Optional. The default build installs the DAE and STL meshes only. To also install GLB meshes and `*_glb.urdf` files, install `g++` and `libassimp-dev`, then build with the CMake option:
+
+```bash
+sudo apt install g++ libassimp-dev
+colcon build --packages-select lookie_description \
+  --cmake-args -DLOOKIE_DESCRIPTION_ENABLE_GLB=ON
+```
+
+With no converter directory, the build clones `https://github.com/AgilexOpensource/convert_meshes_to_glb.git` (`master`) into the build tree. To use a local checkout instead of cloning:
+
+```bash
+colcon build --packages-select lookie_description \
+  --cmake-args -DLOOKIE_DESCRIPTION_ENABLE_GLB=ON \
+  -DLOOKIE_GLB_CONVERTER_DIR=/path/to/convert_meshes_to_glb
+```
+
+Generated files are installed next to the original URDFs and meshes:
+
+```bash
+$(ros2 pkg prefix lookie_description)/share/lookie_description/urdf
+```
+
+URDF copies are named `<model>_glb.urdf`. The source tree is not modified. `<model>_glb` uses the same initial YAML as `<model>`.
+
 ## Usage
 
 Show the default model (Trio with Revo2 Standard hand) in RViz with joint sliders:
@@ -62,7 +88,7 @@ ros2 launch lookie_description display.launch.py namespace:=trio
 | `rviz` | `true` | Start RViz; `robot_state_publisher` runs either way |
 
 - `model` names are read from the package's installed `urdf/` directory, so every `urdf/*.urdf` file is a valid choice. Unknown names are rejected.
-- A model ending in `_collision` uses the initial configuration of the model without the suffix, and the RViz config [rviz/display_collision.rviz](rviz/display_collision.rviz) instead of [rviz/display.rviz](rviz/display.rviz).
+- A model ending in `_collision` uses the initial configuration of the model without the suffix, and the RViz config [rviz/display_collision.rviz](rviz/display_collision.rviz) instead of [rviz/display.rviz](rviz/display.rviz). A trailing `_glb` is removed before that check, so `<model>_glb` and `<model>_collision_glb` use the same initial YAML and RViz config as the model without `_glb`.
 - The initial YAML holds a top-level `zeros` mapping of joint name to position; joints not in the URDF are ignored. Sliders start at this pose.
 - With `namespace`, the RViz Fixed Frame becomes `<namespace>/<fixed_frame>`. The namespace does not select the model.
 

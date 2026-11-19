@@ -20,6 +20,32 @@ colcon build --packages-select lookie_description
 source install/setup.bash
 ```
 
+## GLB 网格
+
+可选。默认编译只安装 DAE 和 STL 网格。要同时安装 GLB 网格和 `*_glb.urdf`，先安装 `g++` 与 `libassimp-dev`，再打开 CMake 选项：
+
+```bash
+sudo apt install g++ libassimp-dev
+colcon build --packages-select lookie_description \
+  --cmake-args -DLOOKIE_DESCRIPTION_ENABLE_GLB=ON
+```
+
+未传入转换器目录时，编译会把 `https://github.com/AgilexOpensource/convert_meshes_to_glb.git` 的 `master` 克隆到 build 目录。改用本地检出时不克隆：
+
+```bash
+colcon build --packages-select lookie_description \
+  --cmake-args -DLOOKIE_DESCRIPTION_ENABLE_GLB=ON \
+  -DLOOKIE_GLB_CONVERTER_DIR=/path/to/convert_meshes_to_glb
+```
+
+生成的文件与原有 URDF、网格安装在同一目录：
+
+```bash
+$(ros2 pkg prefix lookie_description)/share/lookie_description/urdf
+```
+
+URDF 副本命名为 `<model>_glb.urdf`。源码目录不会被修改。`<model>_glb` 使用与 `<model>` 相同的初始 YAML。
+
 ## 使用
 
 在 RViz 中显示默认模型（Trio + Revo2 Standard 灵巧手），并带关节滑块：
@@ -62,7 +88,7 @@ ros2 launch lookie_description display.launch.py namespace:=trio
 | `rviz` | `true` | 启动 RViz；`robot_state_publisher` 始终运行 |
 
 - `model` 的可选值读取自本包安装后的 `urdf/` 目录，任一 `urdf/*.urdf` 文件都是合法取值，未知名称会被拒绝。
-- 以 `_collision` 结尾的模型使用去掉后缀后的模型的初始配置，并加载 RViz 配置 [rviz/display_collision.rviz](rviz/display_collision.rviz)，而非 [rviz/display.rviz](rviz/display.rviz)。
+- 以 `_collision` 结尾的模型使用去掉后缀后的模型的初始配置，并加载 RViz 配置 [rviz/display_collision.rviz](rviz/display_collision.rviz)，而非 [rviz/display.rviz](rviz/display.rviz)。判断前会先去掉末尾的 `_glb`，因此 `<model>_glb` 和 `<model>_collision_glb` 与去掉 `_glb` 后的模型使用同一份初始 YAML 和 RViz 配置。
 - 初始 YAML 顶层为 `zeros` 映射（关节名到位置），URDF 中不存在的关节会被忽略。滑块从该位姿开始。
 - 设置 `namespace` 后，RViz Fixed Frame 为 `<namespace>/<fixed_frame>`。命名空间不决定模型。
 
