@@ -8,6 +8,8 @@ This document records releases of `lookie_description`. See [README.md](README.m
 
 ### Changed
 
+- Neo `torso_joint1` (lift) upper limit 0.4 → 0.395 m, the highest position the column reaches, and velocity limit 0.01 → 0.015 m/s.
+
 ### Added
 
 - Optional CMake option `LOOKIE_DESCRIPTION_ENABLE_GLB` installs GLB meshes and `*_glb.urdf` during the build without writing them into the source tree.

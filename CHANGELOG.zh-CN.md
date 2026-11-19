@@ -6,6 +6,10 @@
 
 ## 未发布
 
+### 变更
+
+- Neo `torso_joint1`（升降柱）上限 0.4 → 0.395 m，即升降柱实际能到的最高位置；速度上限 0.01 → 0.015 m/s。
+
 ### 新增
 
 - 可选 CMake 选项 `LOOKIE_DESCRIPTION_ENABLE_GLB`：编译时安装 GLB 网格和 `*_glb.urdf`，不写入源码目录。
