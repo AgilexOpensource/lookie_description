@@ -307,7 +307,7 @@
         <parent link="chassis_base_link" />
         <child link="torso_link1" />
         <origin xyz="0 0 0.685" rpy="0.0 0.0 0.0" />
-        <limit lower="0" upper="0.4" effort="300.0" velocity="0.01" />
+        <limit lower="0" upper="0.395" effort="300.0" velocity="0.015" />
         <axis xyz="0.0 0.0 1" />
     </joint>
 

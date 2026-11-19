@@ -8,6 +8,8 @@ This document records releases of `lookie_description`. See [README.md](README.m
 
 ### Changed
 
+- Neo `torso_joint1` (lift) upper limit 0.4 → 0.395 m, the highest position the column reaches, and velocity limit 0.01 → 0.015 m/s.
+
 ### Added
 
 - `base_footprint` root link in all URDFs (REP-105), the ground point under `chassis_base_link`, attached by the fixed joint `base_footprint_joint` (Trio +0.19795 m Z, Neo +0.035 m Z).

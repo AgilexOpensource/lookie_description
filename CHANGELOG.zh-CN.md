@@ -6,6 +6,10 @@
 
 ## 未发布
 
+### 变更
+
+- Neo `torso_joint1`（升降柱）上限 0.4 → 0.395 m，即升降柱实际能到的最高位置；速度上限 0.01 → 0.015 m/s。
+
 ### 新增
 
 - 所有 URDF 增加根连杆 `base_footprint`（REP-105），即 `chassis_base_link` 正下方的地面点，通过固定关节 `base_footprint_joint` 连接（Trio Z 向 +0.19795 m，Neo Z 向 +0.035 m）。
