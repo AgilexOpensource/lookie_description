@@ -12,6 +12,7 @@
 
 ### 新增
 
+- Revo2 灵巧手 URDF 增加掌心 `l_palm` / `r_palm`（固定连杆），在 `left/right_base_link` Z 向 +0.07 m（指根在 0.08 m），作为遥操作中臂末端的映射点。
 - 所有 URDF 增加根连杆 `base_footprint`（REP-105），即 `chassis_base_link` 正下方的地面点，通过固定关节 `base_footprint_joint` 连接（Trio Z 向 +0.19795 m，Neo Z 向 +0.035 m）。
 - `display.launch.py` 增加参数 `fixed_frame`（默认 `base_footprint`）和 `rviz`（默认 `true`）。
 - 所有 URDF 增加参考坐标系 `chest_link`，带红色标记球，通过固定关节 `chest_fixed` 连接到 `torso_link4`（Trio，Z 向 +0.108 m）或 `torso_link2`（Neo）。

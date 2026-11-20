@@ -816,6 +816,15 @@
         <limit effort="0.0" lower="0.0" upper="0.0" velocity="0.0" />
     </joint>
 
+    <!-- palm: grasp centre on the hand axis, 0.07 m from the wrist (knuckles at 0.08 m); teleop maps the controller grip pose (the operator's palm) here -->
+    <link name="l_palm"/>
+
+    <joint name="l_palm_joint" type="fixed">
+        <origin xyz="0 0 0.07" rpy="0 0 0"/>
+        <parent link="left_base_link"/>
+        <child link="l_palm"/>
+    </joint>
+
 <link name="left_base_link">
     <inertial>
       <origin xyz="-0.00526250771717109 0.00339255905687133 0.0521379173026012" rpy="0 0 0" />
@@ -1643,6 +1652,15 @@
         <child link="right_base_link" />
         <axis xyz="0.0 0.0 0.0" />
         <limit effort="0.0" lower="0.0" upper="0.0" velocity="0.0" />
+    </joint>
+
+    <!-- palm: grasp centre on the hand axis, 0.07 m from the wrist (knuckles at 0.08 m); teleop maps the controller grip pose (the operator's palm) here -->
+    <link name="r_palm"/>
+
+    <joint name="r_palm_joint" type="fixed">
+        <origin xyz="0 0 0.07" rpy="0 0 0"/>
+        <parent link="right_base_link"/>
+        <child link="r_palm"/>
     </joint>
 
 <link name="right_base_link">

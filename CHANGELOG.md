@@ -12,6 +12,7 @@ This document records releases of `lookie_description`. See [README.md](README.m
 
 ### Added
 
+- The Revo2 hand URDFs add the palm points `l_palm` / `r_palm` (fixed links) at +0.07 m Z on `left/right_base_link` (knuckles at 0.08 m), the arm end teleop maps to.
 - `base_footprint` root link in all URDFs (REP-105), the ground point under `chassis_base_link`, attached by the fixed joint `base_footprint_joint` (Trio +0.19795 m Z, Neo +0.035 m Z).
 - `display.launch.py` arguments `fixed_frame` (default `base_footprint`) and `rviz` (default `true`).
 - `chest_link` reference frame with a red marker sphere in all URDFs, attached by the fixed joint `chest_fixed` to `torso_link4` (Trio, +0.108 m Z) or `torso_link2` (Neo).
