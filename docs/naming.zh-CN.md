@@ -16,7 +16,7 @@
 
 ## 1. 目的与适用范围
 
-文件名用带标签的字段标识模型对应的完整硬件配置，每个受支持的装配组合对应一个 URDF 文件。各版本的工程变更记录在 [CHANGELOG.md](../CHANGELOG.md) 中。
+文件名用带标签的字段标识模型对应的完整硬件配置，每个受支持的装配组合对应一个 URDF 文件。各版本的工程变更记录在 [CHANGELOG.zh-CN.md](../CHANGELOG.zh-CN.md) 中。
 
 基本原则：
 
@@ -159,7 +159,7 @@ config/<配置主体>_initial.yaml
 
 普通与碰撞变体的关节定义相同，因此共用一个初始配置。若关节将来不同，单独登记映射，不共用该文件。
 
-`display.launch.py` 接受随包安装的每个 `urdf/*.urdf` 文件名（不含扩展名）作为 `model`，将 `<主体>_collision` 映射到 `<主体>_initial.yaml`，其他名称一律拒绝，不回退到默认模型。新增配置时添加这三个文件，重新编译本包，并更新 README 的模型表。版本记录见 [CHANGELOG.md](../CHANGELOG.md)。
+`display.launch.py` 接受随包安装的每个 `urdf/*.urdf` 文件名（不含扩展名）作为 `model`，将 `<主体>_collision` 及其他以 `_` 加后缀的变体映射到 `<主体>_initial.yaml`，其他名称一律拒绝，不回退到默认模型。新增配置时添加这三个文件，重新编译本包，并更新 README 的模型表。版本记录见 [CHANGELOG.zh-CN.md](../CHANGELOG.zh-CN.md)。
 
 发布配置前检查：
 
@@ -228,7 +228,7 @@ A 表示机械臂输出接口，T 表示接口之间的匹配，E 表示末端�
 
 ### A.3 变更记录
 
-[CHANGELOG.md](../CHANGELOG.md) 记录每个新增、修改或停用的配置、修订或字段：发布前记在 `Unreleased` 下，发布后记在对应版本下，并归入 Added、Changed 或 Removed 小节。每条记录写明：
+[CHANGELOG.zh-CN.md](../CHANGELOG.zh-CN.md) 记录每个新增、修改或停用的配置、修订或字段：发布前记在 `Unreleased` 下，发布后记在对应版本下，并归入 Added、Changed 或 Removed 小节。每条记录写明：
 
 - 模块修订及其相对上一修订的结构差异，包括法兰是否一体。
 - 无独立字段部件的归属变化，以及部件转为新字段时的边界。

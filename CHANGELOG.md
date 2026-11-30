@@ -8,10 +8,12 @@ This document records releases of `lookie_description`. See [README.md](README.m
 
 ### Changed
 
+- `display.launch.py` picks the initial YAML by head match: the `config/<head>_initial.yaml` whose `<head>` is the model name or its start followed by `_`. Unless exactly one matches, it logs a warning and keeps the all-zero pose. Other `_`-suffixed variants work without launch changes. A `_collision` part anywhere in the name selects `display_collision.rviz`.
 - Neo `torso_joint1` (lift) upper limit 0.4 → 0.395 m, the highest position the column reaches, and velocity limit 0.01 → 0.015 m/s.
 
 ### Added
 
+- `test/test_models.py` checks mesh files, joint links and initial YAMLs of every model; `colcon test` passes all linters.
 - The Revo2 hand URDFs add the palm points `l_palm` / `r_palm` (fixed links) at +0.07 m Z on `left/right_base_link` (knuckles at 0.08 m), the arm end teleop maps to.
 - `base_footprint` root link in all URDFs (REP-105), the ground point under `chassis_base_link`, attached by the fixed joint `base_footprint_joint` (Trio +0.19795 m Z, Neo +0.035 m Z).
 - `display.launch.py` arguments `fixed_frame` (default `base_footprint`) and `rviz` (default `true`).

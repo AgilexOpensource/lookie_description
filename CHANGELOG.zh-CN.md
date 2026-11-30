@@ -8,10 +8,12 @@
 
 ### 变更
 
+- `display.launch.py` 按头部匹配选择初始 YAML：`config/<头部>_initial.yaml` 的 `<头部>` 等于模型名或是模型名开头且后接 `_`；不是正好一个匹配时打印警告并使用全零位姿。其他以 `_` 加后缀的变体无需改 launch 即可使用。模型名任意位置含 `_collision` 段时使用 `display_collision.rviz`。
 - Neo `torso_joint1`（升降柱）上限 0.4 → 0.395 m，即升降柱实际能到的最高位置；速度上限 0.01 → 0.015 m/s。
 
 ### 新增
 
+- `test/test_models.py` 检查每个模型的网格文件、关节连杆和初始 YAML；`colcon test` 全部代码检查通过。
 - Revo2 灵巧手 URDF 增加掌心 `l_palm` / `r_palm`（固定连杆），在 `left/right_base_link` Z 向 +0.07 m（指根在 0.08 m），作为遥操作中臂末端的映射点。
 - 所有 URDF 增加根连杆 `base_footprint`（REP-105），即 `chassis_base_link` 正下方的地面点，通过固定关节 `base_footprint_joint` 连接（Trio Z 向 +0.19795 m，Neo Z 向 +0.035 m）。
 - `display.launch.py` 增加参数 `fixed_frame`（默认 `base_footprint`）和 `rviz`（默认 `true`）。

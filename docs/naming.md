@@ -159,7 +159,7 @@ config/<configuration_body>_initial.yaml
 
 The regular and collision variants share one initial configuration because their joint definitions are identical. If the joints ever differ, register a separate mapping instead of sharing the file.
 
-`display.launch.py` accepts the stem of every `urdf/*.urdf` file installed with the package as `model`, maps `<body>_collision` to `<body>_initial.yaml`, and rejects any other name instead of falling back to a default model. To add a configuration, add all three files, rebuild the package, and update the README model table. Release notes are in [CHANGELOG.md](../CHANGELOG.md).
+`display.launch.py` accepts the stem of every `urdf/*.urdf` file installed with the package as `model`, maps `<body>_collision` and any other `_`-suffixed variant to `<body>_initial.yaml`, and rejects any other name instead of falling back to a default model. To add a configuration, add all three files, rebuild the package, and update the README model table. Release notes are in [CHANGELOG.md](../CHANGELOG.md).
 
 Before releasing a configuration, check that:
 

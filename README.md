@@ -57,12 +57,13 @@ ros2 launch lookie_description display.launch.py namespace:=trio
 | `follow` | `false` | `robot_state_publisher` reads `feedback_topic` instead of `control_topic` |
 | `control_topic` | `control/joint_states` | Published joint states, relative to the namespace |
 | `feedback_topic` | `feedback/joint_states` | Joint feedback used with `follow:=true` |
-| `initial` | empty | Absolute path to an initial YAML; empty uses `config/<model>_initial.yaml` |
+| `initial` | empty | Absolute path to an initial YAML; empty uses the matching `config/<head>_initial.yaml` |
 | `fixed_frame` | `base_footprint` | RViz Fixed Frame without the namespace, e.g. `odom` |
 | `rviz` | `true` | Start RViz; `robot_state_publisher` runs either way |
 
 - `model` names are read from the package's installed `urdf/` directory, so every `urdf/*.urdf` file is a valid choice. Unknown names are rejected.
-- A model ending in `_collision` uses the initial configuration of the model without the suffix, and the RViz config [rviz/display_collision.rviz](rviz/display_collision.rviz) instead of [rviz/display.rviz](rviz/display.rviz).
+- The initial YAML is the `config/<head>_initial.yaml` whose `<head>` equals the model name or starts it followed by `_`. So `<model>_collision` and any other `_`-suffixed variant use the YAML of `<model>`. Exactly one YAML must match. With none, or several (names too short or off the naming rules), the launch logs a warning and the sliders start at the default all-zero pose.
+- A model with a `_collision` part in its name loads the RViz config [rviz/display_collision.rviz](rviz/display_collision.rviz) instead of [rviz/display.rviz](rviz/display.rviz).
 - The initial YAML holds a top-level `zeros` mapping of joint name to position; joints not in the URDF are ignored. Sliders start at this pose.
 - With `namespace`, the RViz Fixed Frame becomes `<namespace>/<fixed_frame>`. The namespace does not select the model.
 
@@ -86,6 +87,15 @@ config/<model>_initial.yaml
 ```
 
 Names follow `lookie__pf-<platform>_r<revision>__ee-<end_effector>_r<revision>`. To add a model, add these three files and rebuild the package; `display.launch.py` picks it up without code changes. See [docs/naming.md](docs/naming.md) for the full naming and revision rules and [CHANGELOG.md](CHANGELOG.md) for release notes. Meshes are in [urdf/meshes](urdf/meshes).
+
+## Tests
+
+```bash
+colcon test --packages-select lookie_description
+colcon test-result --verbose
+```
+
+Besides the ament linters, [test/test_models.py](test/test_models.py) checks that every URDF's mesh files and joint links exist, that every model finds its initial YAML and that the YAML only names joints of the URDF.
 
 ## License
 

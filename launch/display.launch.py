@@ -1,8 +1,23 @@
+# Copyright 2026 Agilex Robotics
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 """RViz visualization for Lookie Neo/Trio models."""
 
 import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from typing import Optional
 
 import yaml
 from ament_index_python.packages import get_package_share_path
@@ -10,14 +25,34 @@ from ament_index_python.packages import get_package_share_path
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, OpaqueFunction
 from launch.conditions import IfCondition, UnlessCondition
+from launch.logging import get_logger
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
-MODELS = tuple(sorted(p.stem for p in (get_package_share_path('lookie_description') / 'urdf').glob('*.urdf')))
+MODELS = tuple(sorted(
+    p.stem for p in (get_package_share_path('lookie_description') / 'urdf').glob('*.urdf')
+))
 
-INITIAL_CONFIG = {
-    model: model.removesuffix('_collision') for model in MODELS
-}
+
+def _initial_config(model: str, pkg_path: Path) -> Optional[Path]:
+    """Return the only config/<head>_initial.yaml whose <head> starts the model name."""
+    # <head> must equal the model name or be followed by '_' in it. No match, or several
+    # matches (names too short or off the naming rules), return None so the caller keeps
+    # the default all-zero pose.
+    bases = [
+        p.name.removesuffix('_initial.yaml') for p in (pkg_path / 'config').glob('*_initial.yaml')
+    ]
+    matches = sorted(base for base in bases if model == base or model.startswith(base + '_'))
+    if len(matches) != 1:
+        get_logger('display.launch').warning(
+            f'model {model!r} matches initial YAMLs {matches}, need exactly one; '
+            'using all-zero pose')
+        return None
+    return pkg_path / 'config' / f'{matches[0]}_initial.yaml'
+
+
+def _is_collision(model: str) -> bool:
+    return 'collision' in model.split('_')
 
 
 def _rviz_config_path_with_ns(template_path: str, ns: str, root_frame: str = 'world') -> str:
@@ -46,7 +81,9 @@ def _load_initial_zeros(model: str, pkg_path: Path, initial: str = '') -> dict:
         if not path.is_absolute():
             raise ValueError(f'initial must be an absolute path, got {initial!r}')
     else:
-        path = pkg_path / 'config' / f'{INITIAL_CONFIG[model]}_initial.yaml'
+        path = _initial_config(model, pkg_path)
+        if path is None:
+            return {}
     if not path.is_file():
         raise FileNotFoundError(f'initial positions file not found: {path}')
     data = yaml.safe_load(path.read_text(encoding='utf-8'))
@@ -88,7 +125,7 @@ def _setup(context, *args, **kwargs):
     if frame_prefix:
         rsp_params['frame_prefix'] = frame_prefix
 
-    rviz_name = 'display_collision.rviz' if model.endswith('_collision') else 'display.rviz'
+    rviz_name = 'display_collision.rviz' if _is_collision(model) else 'display.rviz'
     rviz_template = str(pkg_path / 'rviz' / rviz_name)
     root_frame = LaunchConfiguration('fixed_frame').perform(context).strip().strip('/')
     if not root_frame:

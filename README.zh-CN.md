@@ -57,12 +57,13 @@ ros2 launch lookie_description display.launch.py namespace:=trio
 | `follow` | `false` | `robot_state_publisher` 改读 `feedback_topic` 而非 `control_topic` |
 | `control_topic` | `control/joint_states` | 发布的关节状态，相对命名空间 |
 | `feedback_topic` | `feedback/joint_states` | `follow:=true` 时使用的关节反馈 |
-| `initial` | 空 | 初始 YAML 的绝对路径；为空时使用 `config/<model>_initial.yaml` |
+| `initial` | 空 | 初始 YAML 的绝对路径；为空时使用匹配的 `config/<头部>_initial.yaml` |
 | `fixed_frame` | `base_footprint` | 不含命名空间的 RViz Fixed Frame，例如 `odom` |
 | `rviz` | `true` | 启动 RViz；`robot_state_publisher` 始终运行 |
 
 - `model` 的可选值读取自本包安装后的 `urdf/` 目录，任一 `urdf/*.urdf` 文件都是合法取值，未知名称会被拒绝。
-- 以 `_collision` 结尾的模型使用去掉后缀后的模型的初始配置，并加载 RViz 配置 [rviz/display_collision.rviz](rviz/display_collision.rviz)，而非 [rviz/display.rviz](rviz/display.rviz)。
+- 初始 YAML 按头部匹配：`config/<头部>_initial.yaml` 的 `<头部>` 等于模型名，或是模型名开头且后面紧跟 `_`。因此 `<model>_collision` 及其他以 `_` 加后缀的变体都使用 `<model>` 的初始 YAML。必须正好匹配一个 YAML；没有匹配，或多个同时匹配（名称过短或未按规则命名）时，launch 打印警告并使用默认的全零位姿。
+- 模型名中含 `_collision` 段时加载 RViz 配置 [rviz/display_collision.rviz](rviz/display_collision.rviz)，而非 [rviz/display.rviz](rviz/display.rviz)。
 - 初始 YAML 顶层为 `zeros` 映射（关节名到位置），URDF 中不存在的关节会被忽略。滑块从该位姿开始。
 - 设置 `namespace` 后，RViz Fixed Frame 为 `<namespace>/<fixed_frame>`。命名空间不决定模型。
 
@@ -85,7 +86,16 @@ urdf/<model>_collision.urdf
 config/<model>_initial.yaml
 ```
 
-名称格式为 `lookie__pf-<平台>_r<修订>__ee-<末端>_r<修订>`。新增模型时添加这三个文件并重新编译本包，`display.launch.py` 无需改代码即可识别。完整命名与修订规则见 [docs/naming.zh-CN.md](docs/naming.zh-CN.md)，版本记录见 [CHANGELOG.md](CHANGELOG.md)。网格位于 [urdf/meshes](urdf/meshes)。
+名称格式为 `lookie__pf-<平台>_r<修订>__ee-<末端>_r<修订>`。新增模型时添加这三个文件并重新编译本包，`display.launch.py` 无需改代码即可识别。完整命名与修订规则见 [docs/naming.zh-CN.md](docs/naming.zh-CN.md)，版本记录见 [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md)。网格位于 [urdf/meshes](urdf/meshes)。
+
+## 测试
+
+```bash
+colcon test --packages-select lookie_description
+colcon test-result --verbose
+```
+
+除 ament 代码检查外，[test/test_models.py](test/test_models.py) 检查每个 URDF 引用的网格文件和关节连杆都存在、每个模型都能找到初始 YAML，且 YAML 中只包含该 URDF 的关节。
 
 ## 许可证
 
