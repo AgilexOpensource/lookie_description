@@ -88,6 +88,10 @@ config/<model>_initial.yaml
 
 Names follow `lookie__pf-<platform>_r<revision>__ee-<end_effector>_r<revision>`. To add a model, add these three files and rebuild the package; `display.launch.py` picks it up without code changes. See [docs/naming.md](docs/naming.md) for the full naming and revision rules and [CHANGELOG.md](CHANGELOG.md) for release notes. Meshes are in [urdf/meshes](urdf/meshes).
 
+## Build-time generators
+
+Build-time generators are optional plugins. This package names none of them: `package.xml` declares `<group_depend>robot_description_generators</group_depend>`, and `CMakeLists.txt` loads every installed package that registers the ament resource `robot_description_generators` and runs the extensions they register for the ament extension point of the same name. colcon builds such packages first when they are in the workspace; rosdep does not ask for them. A generator added later is picked up by the next build.
+
 ## Tests
 
 ```bash

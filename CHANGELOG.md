@@ -13,6 +13,7 @@ This document records releases of `lookie_description`. See [README.md](README.m
 
 ### Added
 
+- Optional build-time generators through the `robot_description_generators` package group and extension point, without naming any generator.
 - `test/test_models.py` checks mesh files, joint links and initial YAMLs of every model; `colcon test` passes all linters.
 - The Revo2 hand URDFs add the palm points `l_palm` / `r_palm` (fixed links) at +0.07 m Z on `left/right_base_link` (knuckles at 0.08 m), the arm end teleop maps to.
 - `base_footprint` root link in all URDFs (REP-105), the ground point under `chassis_base_link`, attached by the fixed joint `base_footprint_joint` (Trio +0.19795 m Z, Neo +0.035 m Z).

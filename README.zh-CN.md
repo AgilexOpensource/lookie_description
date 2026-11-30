@@ -88,6 +88,10 @@ config/<model>_initial.yaml
 
 名称格式为 `lookie__pf-<平台>_r<修订>__ee-<末端>_r<修订>`。新增模型时添加这三个文件并重新编译本包，`display.launch.py` 无需改代码即可识别。完整命名与修订规则见 [docs/naming.zh-CN.md](docs/naming.zh-CN.md)，版本记录见 [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md)。网格位于 [urdf/meshes](urdf/meshes)。
 
+## 编译时生成器
+
+编译时生成器是可选插件，本包不写死任何一个：`package.xml` 声明 `<group_depend>robot_description_generators</group_depend>`，`CMakeLists.txt` 加载所有注册了 ament 资源 `robot_description_generators` 的已安装包，并执行它们向同名 ament 扩展点注册的扩展。工作空间里有这类包时 colcon 先编译它们；rosdep 不会要求安装。之后新加入的生成器，下一次编译即自动执行。
+
 ## 测试
 
 ```bash

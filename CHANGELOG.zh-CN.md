@@ -13,6 +13,7 @@
 
 ### 新增
 
+- 通过包组和扩展点 `robot_description_generators` 支持可选的编译时生成器，不写死具体包。
 - `test/test_models.py` 检查每个模型的网格文件、关节连杆和初始 YAML；`colcon test` 全部代码检查通过。
 - Revo2 灵巧手 URDF 增加掌心 `l_palm` / `r_palm`（固定连杆），在 `left/right_base_link` Z 向 +0.07 m（指根在 0.08 m），作为遥操作中臂末端的映射点。
 - 所有 URDF 增加根连杆 `base_footprint`（REP-105），即 `chassis_base_link` 正下方的地面点，通过固定关节 `base_footprint_joint` 连接（Trio Z 向 +0.19795 m，Neo Z 向 +0.035 m）。
