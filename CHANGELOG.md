@@ -4,7 +4,7 @@
 
 This document records releases of `lookie_description`. See [README.md](README.md) for usage and [docs/naming.md](docs/naming.md) for naming rules.
 
-## Unreleased
+## 0.2.0 - 2026-12-03
 
 ### Changed
 

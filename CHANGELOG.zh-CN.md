@@ -4,7 +4,7 @@
 
 本文档记录 `lookie_description` 的版本发布。用法见 [README.zh-CN.md](README.zh-CN.md)，命名规则见 [docs/naming.zh-CN.md](docs/naming.zh-CN.md)。
 
-## 未发布
+## 0.2.0 - 2026-12-03
 
 ### 变更
 
