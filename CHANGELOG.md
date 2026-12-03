@@ -10,6 +10,8 @@ This document records releases of `lookie_description`. See [README.md](README.m
 
 - `display.launch.py` picks the initial YAML by head match: the `config/<head>_initial.yaml` whose `<head>` is the model name or its start followed by `_`. Unless exactly one matches, it logs a warning and keeps the all-zero pose. Other `_`-suffixed variants work without launch changes. A `_collision` part anywhere in the name selects `display_collision.rviz`.
 - Neo `torso_joint1` (lift) upper limit 0.4 → 0.395 m, the highest position the column reaches, and velocity limit 0.01 → 0.015 m/s.
+- Trio torso meshes and inertials follow the new 4-DOF folding-leg CAD: `torso_base_link`, `torso_link1`, `torso_link2` and `torso_link3` geometry plus their mass, centre of mass and inertia tensor, `torso_joint2` origin 0.400 → 0.345 m, `torso_joint3` origin 0.330 → 0.385 m. The two lengths still sum to 0.730 m, so the chest keeps its height.
+- Trio initial torso angles `-0.688 / 1.219 / -0.531` → `-0.791 / 1.215 / -0.424`, which keeps `chest_link` where it was: X ≈ 0 and Z 1.000 m above `chassis_base_link` (both Trio initial YAMLs).
 
 ### Added
 

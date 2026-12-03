@@ -162,9 +162,9 @@
     <!-- ===== Torso ===== -->
     <link name="torso_base_link">
         <inertial>
-            <origin xyz="-0.000693 -0.012072 0.107218" rpy="0.0 0.0 0.0" />
-            <mass value="5.925" />
-            <inertia ixx="0.029457531" ixy="0.000056601" ixz="-0.000387802" iyy="0.019259063" iyz="0.002093565" izz="0.017768511" />
+            <origin xyz="0.000138 -0.012396 0.108114" rpy="0.0 0.0 0.0" />
+            <mass value="5.834" />
+            <inertia ixx="0.028680715" ixy="-0.000002959" ixz="0.000067510" iyy="0.018116034" iyz="0.001977016" izz="0.017113176" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -188,9 +188,9 @@
 
     <link name="torso_link1">
         <inertial>
-            <origin xyz="0.30195419711 -0.00045049292 0.01912799404" rpy="0.0 0.0 0.0" />
-            <mass value="6.61708621118" />
-            <inertia ixx="0.03201195032076773" ixy="-0.00258533909415559" ixz="-0.00796688176330078" iyy="0.18129729104406700" iyz="-0.00004330659708759" izz="0.15704998176229817" />
+            <origin xyz="0.266864 0.000220 0.014935" rpy="0.0 0.0 0.0" />
+            <mass value="6.747" />
+            <inertia ixx="0.033622743" ixy="-0.001955781" ixz="-0.004284034" iyy="0.143627142" iyz="0.000063711" izz="0.117695538" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -216,9 +216,9 @@
 
     <link name="torso_link2">
         <inertial>
-            <origin xyz="0.19782 -0.00673 0.01010" rpy="0.0 0.0 0.0" />
-            <mass value="5.36780" />
-            <inertia ixx="0.02278173614" ixy="0.00216375526" ixz="-0.00839047016" iyy="0.13691259647" iyz="0.00024428982" izz="0.12575970612" />
+            <origin xyz="0.238378 -0.007185 0.005813" rpy="0.0 0.0 0.0" />
+            <mass value="5.925" />
+            <inertia ixx="0.026282575" ixy="0.002462718" ixz="-0.006429973" iyy="0.192075312" iyz="0.000244278" izz="0.178226452" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -235,7 +235,7 @@
     </link>
 
     <joint name="torso_joint2" type="revolute">
-        <origin xyz="0.4 0.0 0.0" rpy="0 0 0.0" />
+        <origin xyz="0.345 0.0 0.0" rpy="0 0 0.0" />
         <parent link="torso_link1" />
         <child link="torso_link2" />
         <axis xyz="0.0 0.0 1" />
@@ -244,9 +244,9 @@
 
     <link name="torso_link3">
         <inertial>
-            <origin xyz="-0.00011 -0.08045 -0.00055" rpy="0.0 0.0 0.0" />
-            <mass value="2.97205" />
-            <inertia ixx="0.01091736950" ixy="-0.00000851076" ixz="0.00000045420" iyy="0.00633708345" iyz="0.00009479694" izz="0.00919712852" />
+            <origin xyz="-0.000135 -0.092006 -0.000390" rpy="0.0 0.0 0.0" />
+            <mass value="3.327" />
+            <inertia ixx="0.014578877" ixy="0.000003011" ixz="-0.000011940" iyy="0.008684365" iyz="0.000127485" izz="0.013213967" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -263,7 +263,7 @@
     </link>
 
     <joint name="torso_joint3" type="revolute">
-        <origin xyz="0.33 0.0 0.0" rpy="0 0 1.5707963267948966" />
+        <origin xyz="0.385 0.0 0.0" rpy="0 0 1.5707963267948966" />
         <parent link="torso_link2" />
         <child link="torso_link3" />
         <axis xyz="0.0 0.0 1" />

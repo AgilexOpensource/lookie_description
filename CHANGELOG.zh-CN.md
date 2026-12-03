@@ -10,6 +10,8 @@
 
 - `display.launch.py` 按头部匹配选择初始 YAML：`config/<头部>_initial.yaml` 的 `<头部>` 等于模型名或是模型名开头且后接 `_`；不是正好一个匹配时打印警告并使用全零位姿。其他以 `_` 加后缀的变体无需改 launch 即可使用。模型名任意位置含 `_collision` 段时使用 `display_collision.rviz`。
 - Neo `torso_joint1`（升降柱）上限 0.4 → 0.395 m，即升降柱实际能到的最高位置；速度上限 0.01 → 0.015 m/s。
+- Trio 躯干网格与惯量随新的 4 自由度折叠腿 CAD 更新：`torso_base_link`、`torso_link1`、`torso_link2`、`torso_link3` 的几何及质量、质心、惯量张量，`torso_joint2` 原点 0.400 → 0.345 m，`torso_joint3` 原点 0.330 → 0.385 m。两段长度之和仍为 0.730 m，胸部高度不变。
+- Trio 初始腰部角度 `-0.688 / 1.219 / -0.531` → `-0.791 / 1.215 / -0.424`，`chest_link` 位姿保持不变：X ≈ 0，Z 在 `chassis_base_link` 上方 1.000 m（两个 Trio 初始 YAML）。
 
 ### 新增
 
