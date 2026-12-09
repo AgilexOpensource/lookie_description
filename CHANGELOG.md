@@ -4,6 +4,13 @@
 
 This document records releases of `lookie_description`. See [README.md](README.md) for usage and [docs/naming.md](docs/naming.md) for naming rules.
 
+## Unreleased
+
+### Changed
+
+- Trio torso column +3.5 mm: on `torso_link4`, `head_base_fixed` 0.2085 → 0.212 m and `l_arm_mount` / `r_arm_mount` 0.158 → 0.1615 m. Meshes and the `torso_link4` inertial are unchanged until the new CAD export.
+- `head_joint1` limits -0.5 / 0.9 rad → -20° / +50° (-0.349066 / 0.872665 rad), the new mechanical stop (all 8 URDFs).
+
 ## 0.2.0 - 2026-12-03
 
 ### Changed

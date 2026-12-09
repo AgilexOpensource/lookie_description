@@ -4,6 +4,13 @@
 
 本文档记录 `lookie_description` 的版本发布。用法见 [README.zh-CN.md](README.zh-CN.md)，命名规则见 [docs/naming.zh-CN.md](docs/naming.zh-CN.md)。
 
+## 未发布
+
+### 变更
+
+- Trio 躯干立柱加长 3.5 mm：`torso_link4` 上 `head_base_fixed` 0.2085 → 0.212 m，`l_arm_mount` / `r_arm_mount` 0.158 → 0.1615 m。网格和 `torso_link4` 质量特性暂不变，等新 CAD 导出后更新。
+- `head_joint1` 限位 -0.5 / 0.9 rad → -20° / +50°（-0.349066 / 0.872665 rad），即新增的结构限位（全部 8 个 URDF）。
+
 ## 0.2.0 - 2026-12-03
 
 ### 变更
