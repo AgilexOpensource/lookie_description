@@ -9,6 +9,7 @@ This document records releases of `lookie_description`. See [README.md](README.m
 ### Changed
 
 - Trio torso column +3.5 mm: on `torso_link4`, `head_base_fixed` 0.2085 → 0.212 m and `l_arm_mount` / `r_arm_mount` 0.158 → 0.1615 m. Meshes and the `torso_link4` inertial are unchanged until the new CAD export.
+- Neo origins follow the CAD frame table: front caster bases `(0.2005, ±0.1785, 0.0615)` → `(0.2205, ±0.1785, 0.0585)` (wheels keep their offset to the base), `imu_joint` `(0.199, 0, 0.11641)` → `(0.194, 0, 0.0776)`, `torso_joint1` Z 0.685 → 0.684 m.
 - `head_joint1` limits -0.5 / 0.9 rad → -20° / +50° (-0.349066 / 0.872665 rad), the new mechanical stop (all 8 URDFs).
 
 ## 0.2.0 - 2026-12-03
