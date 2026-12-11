@@ -27,7 +27,7 @@
         <collision>
             <origin xyz="-0.051144002025 8.54740444303e-08 -0.0349035859108" rpy="0 0 0" />
             <geometry>
-                <cylinder radius="0.332481" length="0.234189" />
+                <cylinder radius="0.334481" length="0.234189" />
             </geometry>
         </collision>
     </link>
@@ -47,7 +47,7 @@
         <collision>
             <origin xyz="0 0 0.00264085642993" rpy="0 0 0" />
             <geometry>
-                <cylinder radius="0.103015" length="0.057543" />
+                <cylinder radius="0.105015" length="0.057543" />
             </geometry>
         </collision>
     </link>
@@ -75,7 +75,7 @@
         <collision>
             <origin xyz="0 0 0.00264085642993" rpy="0 0 0" />
             <geometry>
-                <cylinder radius="0.103015" length="0.057543" />
+                <cylinder radius="0.105015" length="0.057543" />
             </geometry>
         </collision>
     </link>
@@ -103,7 +103,7 @@
         <collision>
             <origin xyz="0 0 0.00264085642993" rpy="0 0 0" />
             <geometry>
-                <cylinder radius="0.103015" length="0.057543" />
+                <cylinder radius="0.105015" length="0.057543" />
             </geometry>
         </collision>
     </link>
