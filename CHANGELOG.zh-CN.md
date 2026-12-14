@@ -8,9 +8,39 @@
 
 ### 变更
 
-- Trio 躯干立柱加长 3.5 mm：`torso_link4` 上 `head_base_fixed` 0.2085 → 0.212 m，`l_arm_mount` / `r_arm_mount` 0.158 → 0.1615 m。网格和 `torso_link4` 质量特性暂不变，等新 CAD 导出后更新。
-- Neo 坐标按 CAD 坐标系表更新：前万向轮舵轮 `(0.2005, ±0.1785, 0.0615)` → `(0.2205, ±0.1785, 0.0585)`（轮子相对舵轮不变），`imu_joint` `(0.199, 0, 0.11641)` → `(0.194, 0, 0.0776)`，`torso_joint1` Z 0.685 → 0.684 m。
-- `head_joint1` 限位 -0.5 / 0.9 rad → -20° / +50°（-0.349066 / 0.872665 rad），即新增的结构限位（全部 8 个 URDF）。
+网格，来自 2026-12-14 的 CAD 导出（DAE 显示，STL 碰撞）：
+
+- Neo 底盘、升降腰部、头部、MID-360S、鱼眼和 D405。
+- Neo `imu_link` 显示底盘 IMU 网格 `sensors/imu/imu`，不再是 1 cm 方块。
+- Neo 轮子每种零件一个网格：两个驱动轮共用 `chassis/diff/drive_wheel_link`，三个万向轮共用 `caster_wheel_base_link` 和 `caster_wheel_link`，删除各轮单独的网格。
+- Revo2 手部法兰 `flange1` 去掉原来的相机环，显示改用 DAE。
+- Trio `torso_link1` 和 `torso_link2` 不再出现黑灰碎块，几何不变。
+- 质量特性按 CAD 质量属性更新（含惯性积）：Neo `torso_base_link`、`torso_link1`、`torso_link2` 和三个万向轮舵轮，全部模型的头部三个连杆，Revo2 模型的 `l/r_flange1`。Neo `chassis_base_link` 随底盘减重从 67.98 kg 改为 59.44 kg，质心用 CAD 值；CAD 惯量偏大约两个数量级，因此惯量按质量比例缩放。
+
+碰撞：
+
+- Trio 碰撞版 URDF：底盘圆柱半径 0.332481 → 0.334481 m，三个轮子圆柱半径 0.103015 → 0.105015 m，完整包住网格。
+
+坐标：
+
+- Neo 按 CAD 坐标系表：前万向轮舵轮 `(0.2005, ±0.1785, 0.0615)` → `(0.2205, ±0.1785, 0.0585)`，后万向轮舵轮 Z 0.0615 → 0.06135 m，`imu_joint` `(0.199, 0, 0.11641)` → `(0.194, 0, 0.0776)`，`torso_joint1` Z 0.685 → 0.684 m。
+- Trio 躯干立柱加长 3.5 mm：`head_base_fixed` 0.2085 → 0.212 m，`l_arm_mount` / `r_arm_mount` 0.158 → 0.1615 m。`torso_link4` 的网格和质量特性不变。
+
+关节限位：
+
+- `head_joint1`：-0.5 / 0.9 rad → -20° / +50°，即新的结构限位（全部模型）。
+- Neo `torso_joint2`（腰部俯仰）：±1.55225 rad → ±75°。
+
+### 新增
+
+- 末端相机，均为固定连杆。灵巧手相机支架带 CAD 质量特性，夹爪支架和相机暂无。相机统一使用网格 `sensors/hand_camera/hand_camera`。
+
+  | 模型 | 支架连杆（父连杆） | 相机连杆 | 支架网格（`end_effector/camera_stand/`） |
+  |---|---|---|---|
+  | Revo2 | `l/r_hand_camera_stand_link`（`l/r_flange1`） | `l/r_hand_camera_link` | `left_hand_camera_stand`、`right_hand_camera_stand` |
+  | AGX 夹爪 | `l/r_gripper_camera_stand_link`（`l/r_gripper_base_link`） | `l/r_gripper_camera_link` | `gripper_camera_stand` |
+
+  位姿来自 CAD 坐标系表，并已在 RViz 中对照安装孔位确认。
 
 ## 0.2.0 - 2026-12-03
 

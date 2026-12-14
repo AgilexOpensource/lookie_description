@@ -8,9 +8,39 @@ This document records releases of `lookie_description`. See [README.md](README.m
 
 ### Changed
 
-- Trio torso column +3.5 mm: on `torso_link4`, `head_base_fixed` 0.2085 → 0.212 m and `l_arm_mount` / `r_arm_mount` 0.158 → 0.1615 m. Meshes and the `torso_link4` inertial are unchanged until the new CAD export.
-- Neo origins follow the CAD frame table: front caster bases `(0.2005, ±0.1785, 0.0615)` → `(0.2205, ±0.1785, 0.0585)` (wheels keep their offset to the base), `imu_joint` `(0.199, 0, 0.11641)` → `(0.194, 0, 0.0776)`, `torso_joint1` Z 0.685 → 0.684 m.
-- `head_joint1` limits -0.5 / 0.9 rad → -20° / +50° (-0.349066 / 0.872665 rad), the new mechanical stop (all 8 URDFs).
+Meshes, from the 2026-12-14 CAD export (DAE for visual, STL for collision):
+
+- Neo chassis base, lift torso, head, MID-360S, fisheye and D405.
+- Neo `imu_link` shows the chassis IMU mesh `sensors/imu/imu` instead of a 1 cm box.
+- Neo wheels use one mesh per part: `chassis/diff/drive_wheel_link` for both drive wheels, `caster_wheel_base_link` and `caster_wheel_link` for all three casters. The per-wheel meshes are removed.
+- Revo2 hand flange `flange1` loses the old camera ring and gets a DAE visual.
+- Trio `torso_link1` and `torso_link2` no longer show scattered black and grey patches. Geometry is unchanged.
+- Inertials follow the CAD mass properties, including products of inertia: Neo `torso_base_link`, `torso_link1`, `torso_link2` and the three caster bases, plus the three head links on all models and `l/r_flange1` on the Revo2 models. Neo `chassis_base_link` drops from 67.98 to 59.44 kg after the chassis weight reduction and takes the CAD centre of mass. Its CAD inertia is about two orders of magnitude too large, so the inertia is scaled by the mass ratio.
+
+Collision:
+
+- Trio collision URDFs: the chassis cylinder r 0.332481 → 0.334481 m and the three wheel cylinders r 0.103015 → 0.105015 m, so they fully enclose the meshes.
+
+Origins:
+
+- Neo, per the CAD frame table: front caster bases `(0.2005, ±0.1785, 0.0615)` → `(0.2205, ±0.1785, 0.0585)`, back caster base Z 0.0615 → 0.06135 m, `imu_joint` `(0.199, 0, 0.11641)` → `(0.194, 0, 0.0776)`, `torso_joint1` Z 0.685 → 0.684 m.
+- Trio torso column +3.5 mm: `head_base_fixed` 0.2085 → 0.212 m, `l_arm_mount` / `r_arm_mount` 0.158 → 0.1615 m. The `torso_link4` mesh and inertial are unchanged.
+
+Joint limits:
+
+- `head_joint1`: -0.5 / 0.9 rad → -20° / +50°, the new mechanical stop (all models).
+- Neo `torso_joint2` (waist pitch): ±1.55225 rad → ±75°.
+
+### Added
+
+- End-effector cameras as fixed links. The hand camera stands carry CAD inertials; the gripper stand and the cameras have none yet. All hand cameras use the mesh `sensors/hand_camera/hand_camera`.
+
+  | Models | Stand link (parent) | Camera link | Stand mesh in `end_effector/camera_stand/` |
+  |---|---|---|---|
+  | Revo2 | `l/r_hand_camera_stand_link` (`l/r_flange1`) | `l/r_hand_camera_link` | `left_hand_camera_stand`, `right_hand_camera_stand` |
+  | AGX gripper | `l/r_gripper_camera_stand_link` (`l/r_gripper_base_link`) | `l/r_gripper_camera_link` | `gripper_camera_stand` |
+
+  Poses come from the CAD frame table and were checked against the mounting holes in RViz.
 
 ## 0.2.0 - 2026-12-03
 

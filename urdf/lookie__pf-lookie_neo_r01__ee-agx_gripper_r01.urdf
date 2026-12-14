@@ -14,9 +14,9 @@
 
     <link name="chassis_base_link">
         <inertial>
-            <origin xyz="-0.0383 0.009 0.07736" rpy="0.0 0.0 0.0" />
-            <mass value="67.98" />
-            <inertia ixx="1.47333" ixy="0.0" ixz="0.0" iyy="2.09667" iyz="0.0" izz="3.45667" />
+            <origin xyz="-0.0348743103 0.000327995680 0.0776594837" rpy="0 0 0" />
+            <mass value="59.437897" />
+            <inertia ixx="1.2882" ixy="0.0" ixz="0.0" iyy="1.83321" iyz="0.0" izz="3.02232" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -41,13 +41,13 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/right_wheel_link.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/drive_wheel_link.dae" />
             </geometry>
         </visual>
         <collision>
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/right_wheel_link.stl" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/drive_wheel_link.stl" />
             </geometry>
         </collision>
     </link>
@@ -70,13 +70,13 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/left_wheel_link.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/drive_wheel_link.dae" />
             </geometry>
         </visual>
         <collision>
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/left_wheel_link.stl" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/drive_wheel_link.stl" />
             </geometry>
         </collision>
     </link>
@@ -92,20 +92,20 @@
 
     <link name="front_right_caster_wheel_base_link">
         <inertial>
-            <origin xyz="-0.002231 0.000092 -0.017212" rpy="0.0 0.0 0.0" />
+            <origin xyz="-0.002231 9.2e-05 -0.017212" rpy="0 0 0" />
             <mass value="0.122068" />
-            <inertia ixx="0.000097481926" ixy="0.0" ixz="0.0" iyy="0.000095942834" iyz="0.0" izz="0.000116649039" />
+            <inertia ixx="9.7481926e-05" ixy="-1.96518e-07" ixz="-1.178835e-05" iyy="9.5942834e-05" iyz="-4.67012e-07" izz="0.000116649039" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/front_caster_wheel_base_link.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/caster_wheel_base_link.dae" />
             </geometry>
         </visual>
         <collision>
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/front_caster_wheel_base_link.stl" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/caster_wheel_base_link.stl" />
             </geometry>
         </collision>
     </link>
@@ -126,13 +126,13 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/front_caster_wheel_link.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/caster_wheel_link.dae" />
             </geometry>
         </visual>
         <collision>
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/front_caster_wheel_link.stl" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/caster_wheel_link.stl" />
             </geometry>
         </collision>
     </link>
@@ -146,20 +146,20 @@
 
     <link name="front_left_caster_wheel_base_link">
         <inertial>
-            <origin xyz="-0.002231 0.000092 -0.017212" rpy="0.0 0.0 0.0" />
+            <origin xyz="-0.002231 9.2e-05 -0.017212" rpy="0 0 0" />
             <mass value="0.122068" />
-            <inertia ixx="0.000097481926" ixy="0.0" ixz="0.0" iyy="0.000095942834" iyz="0.0" izz="0.000116649039" />
+            <inertia ixx="9.7481926e-05" ixy="-1.96518e-07" ixz="-1.178835e-05" iyy="9.5942834e-05" iyz="-4.67012e-07" izz="0.000116649039" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/front_caster_wheel_base_link.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/caster_wheel_base_link.dae" />
             </geometry>
         </visual>
         <collision>
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/front_caster_wheel_base_link.stl" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/caster_wheel_base_link.stl" />
             </geometry>
         </collision>
     </link>
@@ -180,13 +180,13 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/front_caster_wheel_link.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/caster_wheel_link.dae" />
             </geometry>
         </visual>
         <collision>
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/front_caster_wheel_link.stl" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/caster_wheel_link.stl" />
             </geometry>
         </collision>
     </link>
@@ -200,20 +200,20 @@
 
     <link name="back_caster_wheel_base_link">
         <inertial>
-            <origin xyz="-0.00223 0.00009 -0.01721" rpy="0.0 0.0 0.0" />
-            <mass value="0.12" />
-            <inertia ixx="0.00010871" ixy="0.0" ixz="0.0" iyy="0.00008471" iyz="0.0" izz="0.00011665" />
+            <origin xyz="-0.002231 9.2e-05 -0.017212" rpy="0 0 0" />
+            <mass value="0.122068" />
+            <inertia ixx="9.7481926e-05" ixy="-1.96518e-07" ixz="-1.178835e-05" iyy="9.5942834e-05" iyz="-4.67012e-07" izz="0.000116649039" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/back_caster_base_link.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/caster_wheel_base_link.dae" />
             </geometry>
         </visual>
         <collision>
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/back_caster_base_link.stl" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/caster_wheel_base_link.stl" />
             </geometry>
         </collision>
     </link>
@@ -221,7 +221,7 @@
     <joint name="back_caster_wheel_base_joint" type="fixed">
         <parent link="chassis_base_link" />
         <child link="back_caster_wheel_base_link" />
-        <origin xyz="-0.215 0.0 0.0615" rpy="0.0 0.0 0.0" />
+        <origin xyz="-0.215 0.0 0.06135" rpy="0.0 0.0 0.0" />
         <axis xyz="0.0 0.0 1" />
     </joint>
 
@@ -234,13 +234,13 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/front_caster_wheel_link.dae" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/caster_wheel_link.dae" />
             </geometry>
         </visual>
         <collision>
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/front_caster_wheel_link.stl" />
+                <mesh filename="package://lookie_description/urdf/meshes/chassis/diff/caster_wheel_link.stl" />
             </geometry>
         </collision>
     </link>
@@ -287,13 +287,13 @@
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0 0.0 0.0" />
             <geometry>
-                <box size="0.01 0.01 0.01" />
+                <mesh filename="package://lookie_description/urdf/meshes/sensors/imu/imu.dae" />
             </geometry>
         </visual>
         <collision>
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <box size="0.01 0.01 0.01" />
+                <mesh filename="package://lookie_description/urdf/meshes/sensors/imu/imu.stl" />
             </geometry>
         </collision>
     </link>
@@ -307,9 +307,9 @@
     <!-- ===== Torso ===== -->
     <link name="torso_base_link">
         <inertial>
-            <origin xyz="0.00024 0.0 0.25492" rpy="0.0 0.0 0.0" />
-            <mass value="6.44" />
-            <inertia ixx="0.24066872" ixy="0.0" ixz="0.0" iyy="0.24886179" iyz="0.0" izz="0.03607303" />
+            <origin xyz="-0.00036870558 -2.09e-09 0.286245254" rpy="0 0 0" />
+            <mass value="9.90402393" />
+            <inertia ixx="0.385959535" ixy="-6.19755638e-05" ixz="-0.00103550318" iyy="0.401597455" iyz="-5.77683306e-09" izz="0.0617063722" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -333,9 +333,9 @@
 
     <link name="torso_link1">
         <inertial>
-            <origin xyz="-0.00007 0.00512 -0.16786" rpy="0.0 0.0 0.0" />
-            <mass value="6.28" />
-            <inertia ixx="0.28465643" ixy="0.0" ixz="0.0" iyy="0.28498687" iyz="0.0" izz="0.02250056" />
+            <origin xyz="-9.988324e-05 0.00564229042 -0.169458473" rpy="0 0 0" />
+            <mass value="6.0144275" />
+            <inertia ixx="0.265615912" ixy="-3.35941846e-06" ixz="-0.000102619993" iyy="0.265637766" iyz="-0.00570644058" izz="0.0211971617" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -361,9 +361,9 @@
 
     <link name="torso_link2">
         <inertial>
-            <origin xyz="-0.01539 -0.23104 0.0005" rpy="0.0 0.0 0.0" />
-            <mass value="7.9" />
-            <inertia ixx="0.12594832" ixy="-0.00130222" ixz="-0.00016546" iyy="0.06509842" iyz="-0.00016828" izz="0.12420431" />
+            <origin xyz="-0.0219979248 -0.226034183 0.00105828161" rpy="0 0 0" />
+            <mass value="7.44784037" />
+            <inertia ixx="0.0991227555" ixy="-0.00475805969" ixz="-6.66861306e-05" iyy="0.0490217295" iyz="-0.00054711508" izz="0.0954750088" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
@@ -383,7 +383,7 @@
         <parent link="torso_link1" />
         <child link="torso_link2" />
         <origin xyz="0 0 0.0" rpy="-1.5707963267948966 0.0 0.0" />
-        <limit lower="-1.55225" upper="1.55225" effort="150.0" velocity="3.0" />
+        <limit lower="-1.3089969389957472" upper="1.3089969389957472" effort="150.0" velocity="3.0" />
         <axis xyz="0.0 0.0 1" />
     </joint>
 
@@ -408,9 +408,9 @@
     <!-- ===== Head ===== -->
     <link name="head_base_link">
         <inertial>
-            <origin xyz="-0.00018 -0.00269 -0.00799" rpy="0.0 0.0 0.0" />
-            <mass value="0.31" />
-            <inertia ixx="0.00021959" ixy="-0.00000027" ixz="-0.00000016" iyy="0.00014172" iyz="-0.00000721" izz="0.00017667" />
+            <origin xyz="0.0004895534 -0.00264308584 -0.00889259156" rpy="0 0 0" />
+            <mass value="0.314954121" />
+            <inertia ixx="0.000227586488" ixy="-8.14178943e-08" ixz="-1.41776827e-06" iyy="0.000143966087" iyz="-7.77756858e-06" izz="0.000184861981" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0 0.0 0.0" />
@@ -435,9 +435,9 @@
 
     <link name="head_link1">
         <inertial>
-            <origin xyz="-0.00075 -0.03991 0.00044" rpy="0.0 0.0 0.0" />
-            <mass value="0.29" />
-            <inertia ixx="0.00020792" ixy="-0.00000126" ixz="-0.00000005" iyy="0.00013109" iyz="-0.00000794" izz="0.00018611" />
+            <origin xyz="-0.00014475422 -0.0391309121 0.00050863862" rpy="0 0 0" />
+            <mass value="0.301983472" />
+            <inertia ixx="0.000232679229" ixy="-3.42676751e-06" ixz="-7.91920718e-07" iyy="0.000143321077" iyz="-1.43337119e-05" izz="0.000207099001" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0 0.0 0.0" />
@@ -463,9 +463,9 @@
 
     <link name="head_link2">
         <inertial>
-            <origin xyz="0.03071 0.00095 0.06894" rpy="0.0 0.0 0.0" />
-            <mass value="0.35" />
-            <inertia ixx="0.001085" ixy="-0.00000970" ixz="-0.00006772" iyy="0.0011865" iyz="-0.00000338" izz="0.00092792" />
+            <origin xyz="0.0312315397 0.00141161807 0.0667791718" rpy="0 0 0" />
+            <mass value="0.375266679" />
+            <inertia ixx="0.00115301852" ixy="-1.67538176e-05" ixz="-9.22106245e-05" iyy="0.00128667726" iyz="-7.00585151e-06" izz="0.000979565399" />
         </inertial>
         <visual name="">
             <origin xyz="0.0 0.0 0.0" rpy="0 0.0 0.0" />
@@ -808,6 +808,49 @@
         <origin xyz="0 0 0.006" rpy="0 0 3.1415926535897931"/>
         <parent link="l_flange"/>
         <child link="l_gripper_base_link"/>
+    </joint>
+
+    <!-- left gripper camera stand and camera on the gripper base -->
+    <link name="l_gripper_camera_stand_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://lookie_description/urdf/meshes/end_effector/camera_stand/gripper_camera_stand.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://lookie_description/urdf/meshes/end_effector/camera_stand/gripper_camera_stand.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="l_gripper_camera_stand_joint" type="fixed">
+        <origin xyz="0.0025 0 0.0055" rpy="3.141592653589793 0 1.5707963267948966"/>
+        <parent link="l_gripper_base_link"/>
+        <child link="l_gripper_camera_stand_link"/>
+    </joint>
+
+    <link name="l_gripper_camera_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://lookie_description/urdf/meshes/sensors/hand_camera/hand_camera.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://lookie_description/urdf/meshes/sensors/hand_camera/hand_camera.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="l_gripper_camera_joint" type="fixed">
+        <origin xyz="0.00009 0.07852 -0.0327" rpy="-2.781886 0 3.141592653589793"/>
+        <parent link="l_gripper_camera_stand_link"/>
+        <child link="l_gripper_camera_link"/>
     </joint>
 
     <link name="l_gripper_link"/>
@@ -1162,6 +1205,49 @@
         <origin xyz="0 0 0.006" rpy="0 0 3.1415926535897931"/>
         <parent link="r_flange"/>
         <child link="r_gripper_base_link"/>
+    </joint>
+
+    <!-- right gripper camera stand and camera on the gripper base -->
+    <link name="r_gripper_camera_stand_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://lookie_description/urdf/meshes/end_effector/camera_stand/gripper_camera_stand.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://lookie_description/urdf/meshes/end_effector/camera_stand/gripper_camera_stand.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="r_gripper_camera_stand_joint" type="fixed">
+        <origin xyz="0.0025 0 0.0055" rpy="3.141592653589793 0 1.5707963267948966"/>
+        <parent link="r_gripper_base_link"/>
+        <child link="r_gripper_camera_stand_link"/>
+    </joint>
+
+    <link name="r_gripper_camera_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://lookie_description/urdf/meshes/sensors/hand_camera/hand_camera.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://lookie_description/urdf/meshes/sensors/hand_camera/hand_camera.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="r_gripper_camera_joint" type="fixed">
+        <origin xyz="0.00009 0.07852 -0.0327" rpy="-2.781886 0 3.141592653589793"/>
+        <parent link="r_gripper_camera_stand_link"/>
+        <child link="r_gripper_camera_link"/>
     </joint>
 
     <link name="r_gripper_link"/>
