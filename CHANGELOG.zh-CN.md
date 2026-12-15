@@ -4,6 +4,25 @@
 
 本文档记录 `lookie_description` 的版本发布。用法见 [README.zh-CN.md](README.zh-CN.md)，命名规则见 [docs/naming.zh-CN.md](docs/naming.zh-CN.md)。
 
+## 未发布
+
+### 变更
+
+- Trio `imu_link` 显示底盘 IMU 网格 `sensors/imu/imu`，与 Neo 同一零件，不再是 1 cm 方块。
+- 按 2026-12-15 的 CAD 质量属性补上质量特性：`fisheye_link`、手部相机、夹爪相机支架和夹爪相机。
+- `livox_frame` 质量 265 g。CAD 惯量无效，质心和惯量按网格计算。
+- Neo `chassis_base_link`：58.90 kg，质心 (-36.7, 0.3, 77.2) mm，惯量 2.07 / 1.79 / 3.44 kg·m²。CAD 底盘里含雷达及其无效惯量，雷达是单独的连杆，已从底盘中扣除。
+- `D405_link` 质量用 CAD 的 10.2 g。CAD 坐标系与网格不一致，质心和惯量按网格计算。
+- 没有 CAD 质量数据的零件按网格估算：底盘 `imu_link`（10.7 g）和相机插头（9.9 g），密度取 1.4 g/cm³，即 CAD 手部相机、D405、鱼眼的平均密度。
+- Trio `torso_link4` 网格更新，质量特性不变。
+- 碰撞版 URDF 把底盘总成简化为 `chassis_base_link` 上的一个几何体，包住底盘、轮子、雷达和 IMU：Neo 为 0.677 × 0.6186 × 0.2578 m 的长方体，Trio 为半径 0.3454 m、高 0.2802 m 的圆柱。轮子、`livox_frame` 和 `imu_link` 不再带碰撞几何，相关碰撞对随之去掉。
+
+### 新增
+
+- 新增胸部相机 `chest_camera_link`（D405 网格）：Neo 挂在 `torso_link2` 的 (0.108, -0.3005, 0.009) m，Trio 挂在 `torso_link4` 的 (0.10713, 0.00901, 0.14052) m，零位时坐标轴与世界系平行。
+- 新增头部 IMU `head_imu_link`，挂在 `head_link2` 的 (0.043, 0, 0.092) m，坐标轴与 `head_link2` 一致，带 CAD 质量特性，无网格。
+- 新增相机插头 `l/r_hand_camera_plug_link`、`l/r_gripper_camera_plug_link`（网格 `sensors/hand_camera/camera_plug`），挂在各末端相机下，位置 (12.5, -2.75, -13.74) mm，绕 x、z 各转 180°。
+
 ## 0.3.0 - 2026-12-15
 
 ### 变更

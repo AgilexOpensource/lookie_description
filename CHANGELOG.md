@@ -4,6 +4,25 @@
 
 This document records releases of `lookie_description`. See [README.md](README.md) for usage and [docs/naming.md](docs/naming.md) for naming rules.
 
+## Unreleased
+
+### Changed
+
+- Trio `imu_link` shows the chassis IMU mesh `sensors/imu/imu`, the same part as on Neo, instead of a 1 cm box.
+- Inertials from the 2026-12-15 CAD mass properties: `fisheye_link`, the hand cameras, the gripper camera stands and the gripper cameras.
+- `livox_frame` gets a mass of 265 g. Its CAD inertia is invalid, so the centre of mass and inertia come from the mesh.
+- Neo `chassis_base_link`: 58.90 kg, centre of mass (-36.7, 0.3, 77.2) mm, inertia 2.07 / 1.79 / 3.44 kg·m². The CAD chassis includes the LiDAR with its invalid inertia; the LiDAR is removed from the total because it is a separate link.
+- `D405_link` gets the CAD mass of 10.2 g. The CAD frame does not match the mesh, so the centre of mass and inertia come from the mesh.
+- Estimated inertials for the parts without CAD mass data: the chassis `imu_link` (10.7 g) and the camera plugs (9.9 g), from the mesh at 1.4 g/cm³, the mean density of the CAD hand camera, D405 and fisheye.
+- Trio `torso_link4` mesh updated; its inertial is unchanged.
+- Collision URDFs model the chassis assembly as one primitive on `chassis_base_link`, covering the chassis, wheels, LiDAR and IMU: Neo box 0.677 × 0.6186 × 0.2578 m, Trio cylinder r 0.3454 m × 0.2802 m. The wheels, `livox_frame` and `imu_link` no longer have collision geometry, which removes their collision pairs.
+
+### Added
+
+- New `chest_camera_link` (D405 mesh) on the chest: Neo `torso_link2` (0.108, -0.3005, 0.009) m, Trio `torso_link4` (0.10713, 0.00901, 0.14052) m, axes parallel to the world frame at the zero pose.
+- New `head_imu_link` on `head_link2` at (0.043, 0, 0.092) m, axes parallel to `head_link2`, with the CAD mass properties. No mesh.
+- New camera plug links `l/r_hand_camera_plug_link` and `l/r_gripper_camera_plug_link` (mesh `sensors/hand_camera/camera_plug`) on each end-effector camera, at (12.5, -2.75, -13.74) mm, rotated 180° about x and z.
+
 ## 0.3.0 - 2026-12-15
 
 ### Changed
