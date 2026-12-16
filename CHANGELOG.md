@@ -4,6 +4,14 @@
 
 This document records releases of `lookie_description`. See [README.md](README.md) for usage and [docs/naming.md](docs/naming.md) for naming rules.
 
+## 0.5.0 - 2026-12-17
+
+### Changed
+
+- Reduced the model size.
+- Neo `torso_joint2` (waist pitch) limits: ±75° → ±90°.
+- Arm mount heights lowered: Neo ±0.0665 → ±0.0625 m (4 mm), Trio ±0.1615 → ±0.159 m (2.5 mm).
+
 ## 0.4.0 - 2026-12-15
 
 ### Changed

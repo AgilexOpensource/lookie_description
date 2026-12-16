@@ -4,6 +4,14 @@
 
 本文档记录 `lookie_description` 的版本发布。用法见 [README.zh-CN.md](README.zh-CN.md)，命名规则见 [docs/naming.zh-CN.md](docs/naming.zh-CN.md)。
 
+## 0.5.0 - 2026-12-17
+
+### 变更
+
+- 减小模型体积。
+- Neo `torso_joint2`（腰部俯仰）限位：±75° → ±90°。
+- 机械臂安装高度下调：Neo ±0.0665 → ±0.0625 m（4 mm），Trio ±0.1615 → ±0.159 m（2.5 mm）。
+
 ## 0.4.0 - 2026-12-15
 
 ### 变更
